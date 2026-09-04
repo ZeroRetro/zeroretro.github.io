@@ -3,46 +3,169 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Shield Defender, an arcade reflex game by DejaVu Softworks.">
-  <meta name="theme-color" content="#132f3c">
+  <meta name="description" content="Shield Defender is a fast-paced arcade reflex game by DejaVu Softworks. Defend yourself against four relentless enemies and compete for record scores on Android.">
+  <meta name="theme-color" content="#080c14">
+  <meta property="og:title" content="Shield Defender | DejaVu Softworks">
+  <meta property="og:description" content="An intense arcade reflex game. Defend against four enemies, chase higher scores, and master your reaction speed.">
+  <meta property="og:image" content="../../assets/shield-defender/sd_title.png">
+  <meta property="og:type" content="game">
   <title>Shield Defender | DejaVu Softworks</title>
   <link rel="icon" href="../../assets/shield-defender/sd_icon.png">
   <link rel="stylesheet" href="../../styles.css">
   <script src="../../scripts.js" defer></script>
 </head>
 <body>
-  <header class="hero game-hero">
+  <!-- Header / Nav -->
+  <header class="site-header">
     <nav class="nav" aria-label="Primary navigation">
-      <a class="brand" href="../../">DejaVu Softworks</a>
+      <a class="brand" href="../../" aria-label="Back to DejaVu Softworks Homepage">
+        <span class="brand-icon">
+          <img src="../../assets/another-2d-platformer/a2dp_icon.png" alt="DejaVu Softworks logo">
+        </span>
+        <span>DejaVu Softworks</span>
+      </a>
       <div class="nav-links">
-        <a href="../../privacy.html">Privacy Policy</a>
+        <a class="nav-link" href="../../#games">All Games</a>
+        <a class="nav-link" href="../../privacy.html">Privacy</a>
       </div>
     </nav>
-    <div class="hero-content">
-      <img class="title-art" src="../../assets/shield-defender/sd_title.png" alt="Shield Defender">
-      <a class="button" href="https://play.google.com/store/apps/details?id=com.DejaVuSoftworks.ShieldDefender">Get it on Google Play</a>
-    </div>
   </header>
 
+  <!-- Game Hero -->
+  <section class="game-hero">
+    <div class="game-hero-inner">
+      <div class="game-icon-card">
+        <img src="../../assets/shield-defender/sd_icon.png" alt="Shield Defender app icon">
+      </div>
+      <div class="game-hero-details">
+        <div class="breadcrumb">
+          <a href="../../">Home</a>
+          <span>/</span>
+          <a href="../../#games">Games</a>
+          <span>/</span>
+          <span>Shield Defender</span>
+        </div>
+        <img class="game-hero-title-art" src="../../assets/shield-defender/sd_title.png" alt="Shield Defender title">
+        <div class="card-tags">
+          <span class="badge badge-cyan">Arcade Reflex</span>
+          <span class="badge badge-amber">Score Attack</span>
+          <span class="badge badge-indigo">Free on Google Play</span>
+        </div>
+        <div class="button-group">
+          <a class="button button-primary" href="https://play.google.com/store/apps/details?id=com.DejaVuSoftworks.ShieldDefender" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.609 1.814L13.792 12 3.61 22.186a1.954 1.954 0 0 1-.22-.919V2.733c0-.342.08-.66.219-.919zm11.238 11.241l2.368 2.367-11.77 6.643 9.402-9.01zm0-2.11L5.445 1.935l11.77 6.643-2.368 2.367zm1.488 1.055l3.87 2.184c.789.445.789 1.17 0 1.615l-3.87 2.184-2.5-2.492 2.5-2.491z"/></svg>
+            <span>Get it on Google Play</span>
+          </a>
+          <a class="button button-secondary" href="#screenshots">
+            <span>View Screenshots</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <main>
-    <section class="section intro" aria-labelledby="about-title">
-      <h1 id="about-title">Defend. React. Improve.</h1>
-      <p>Shield Defender is an arcade-style game with simple, fast gameplay. Test your reflexes and defend yourself against the four enemies that constantly shoot at you.</p>
+    <!-- Game Overview & Highlights -->
+    <section class="section" aria-labelledby="about-game-title">
+      <div class="section-header text-center">
+        <h2 id="about-game-title">Defend. React. Improve.</h2>
+        <p>Shield Defender is a pulse-pounding arcade experience built around quick reflexes and pure split-second decisions. Defend yourself against four relentless enemies attacking around your perimeter.</p>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon" aria-hidden="true">🛡️</div>
+          <h3>Multi-Directional Defense</h3>
+          <p>Enemies surround you on all four sides. Rotate and deploy your shield dynamically to deflect barrage after barrage.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon" aria-hidden="true">⚡</div>
+          <h3>Reflex-Testing Intensity</h3>
+          <p>Projectiles speed up and attack rhythms escalate. Every second of survival demands tighter precision and faster response.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon" aria-hidden="true">🏆</div>
+          <h3>Score Chasing & Records</h3>
+          <p>Track your personal best and push your boundaries. Strive for higher multipliers and achieve unmatched high-score glory.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon" aria-hidden="true">🔁</div>
+          <h3>Instant Restarts</h3>
+          <p>Zero delay between rounds. Made a mistake? Press restart and jump straight back into the action within a split second.</p>
+        </div>
+      </div>
     </section>
 
-    <section class="section" aria-labelledby="screenshots-title">
-      <h2 id="screenshots-title">Screenshots</h2>
+    <!-- Screenshot Gallery -->
+    <section class="section" id="screenshots" aria-labelledby="screenshots-title">
+      <div class="section-header text-center">
+        <h2 id="screenshots-title">Screenshots & Gameplay</h2>
+        <p>Click any screenshot to view full size in high resolution.</p>
+      </div>
+
       <div class="gallery portrait-gallery">
-        <img src="../../assets/shield-defender/sd_1.png" alt="Shield Defender gameplay screenshot 1" loading="lazy">
-        <img src="../../assets/shield-defender/sd_2.png" alt="Shield Defender gameplay screenshot 2" loading="lazy">
-        <img src="../../assets/shield-defender/sd_3.png" alt="Shield Defender gameplay screenshot 3" loading="lazy">
-        <img src="../../assets/shield-defender/sd_4.png" alt="Shield Defender gameplay screenshot 4" loading="lazy">
+        <div class="gallery-item">
+          <img src="../../assets/shield-defender/sd_1.png" alt="Shield Defender gameplay screenshot 1" loading="lazy">
+          <span class="zoom-indicator" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+          </span>
+        </div>
+        <div class="gallery-item">
+          <img src="../../assets/shield-defender/sd_2.png" alt="Shield Defender gameplay screenshot 2" loading="lazy">
+          <span class="zoom-indicator" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+          </span>
+        </div>
+        <div class="gallery-item">
+          <img src="../../assets/shield-defender/sd_3.png" alt="Shield Defender gameplay screenshot 3" loading="lazy">
+          <span class="zoom-indicator" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+          </span>
+        </div>
+        <div class="gallery-item">
+          <img src="../../assets/shield-defender/sd_4.png" alt="Shield Defender gameplay screenshot 4" loading="lazy">
+          <span class="zoom-indicator" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+          </span>
+        </div>
       </div>
     </section>
   </main>
 
-  <footer>
-    <p>&copy; 2026 DejaVu Softworks</p>
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <h4>DejaVu Softworks</h4>
+        <p>Independent game studio creating nostalgic adventures and arcade challenges for mobile gamers.</p>
+      </div>
+
+      <div class="footer-col">
+        <h5>Explore</h5>
+        <ul class="footer-links">
+          <li><a href="../../">Home</a></li>
+          <li><a href="../../#games">All Games</a></li>
+          <li><a href="../another-2d-platformer/">Another 2D Platformer</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h5>Legal & Links</h5>
+        <ul class="footer-links">
+          <li><a href="../../privacy.html">Privacy Policy</a></li>
+          <li><a href="https://play.google.com/store/apps/dev?id=7077269128557918003" target="_blank" rel="noopener noreferrer">Google Play ↗</a></li>
+          <li><a href="https://www.instagram.com/zeroretr0/" target="_blank" rel="noopener noreferrer">Instagram ↗</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; 2026 DejaVu Softworks. All rights reserved.</p>
+      <p><a href="../../">← Return to Homepage</a></p>
+    </div>
   </footer>
 </body>
 </html>

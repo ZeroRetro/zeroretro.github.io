@@ -3,49 +3,137 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="DejaVu Softworks creates colorful games with character and challenge.">
-  <meta name="theme-color" content="#132f3c">
-  <title>DejaVu Softworks</title>
+  <meta name="description" content="DejaVu Softworks is an independent game studio crafting colorful pixel-art adventures and intense arcade experiences for mobile.">
+  <meta name="theme-color" content="#080c14">
+  <meta property="og:title" content="DejaVu Softworks | Indie Game Studio">
+  <meta property="og:description" content="Discover vibrant worlds, rewarding challenges, and quick-to-play mobile adventures.">
+  <meta property="og:image" content="assets/another-2d-platformer/a2dp_title.png">
+  <meta property="og:type" content="website">
+  <title>DejaVu Softworks | Indie Game Studio</title>
   <link rel="icon" href="assets/another-2d-platformer/a2dp_icon.png">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <!-- Navigation Bar -->
   <header class="site-header">
     <nav class="nav" aria-label="Primary navigation">
-      <a class="brand" href="./">DejaVu Softworks</a>
+      <a class="brand" href="./" aria-label="DejaVu Softworks Homepage">
+        <span class="brand-icon">
+          <img src="assets/another-2d-platformer/a2dp_icon.png" alt="DejaVu Softworks logo">
+        </span>
+        <span>DejaVu Softworks</span>
+      </a>
       <div class="nav-links">
-        <a href="https://play.google.com/store/apps/dev?id=7077269128557918003">Google Play</a>
-        <a href="https://www.instagram.com/zeroretr0/">Instagram</a>
-        <a href="privacy.html">Privacy Policy</a>
+        <a class="nav-link" href="https://play.google.com/store/apps/dev?id=7077269128557918003" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.609 1.814L13.792 12 3.61 22.186a1.954 1.954 0 0 1-.22-.919V2.733c0-.342.08-.66.219-.919zm11.238 11.241l2.368 2.367-11.77 6.643 9.402-9.01zm0-2.11L5.445 1.935l11.77 6.643-2.368 2.367zm1.488 1.055l3.87 2.184c.789.445.789 1.17 0 1.615l-3.87 2.184-2.5-2.492 2.5-2.491z"/></svg>
+          <span>Google Play</span>
+        </a>
+        <a class="nav-link" href="https://www.instagram.com/zeroretr0/" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+          <span>Instagram</span>
+        </a>
       </div>
     </nav>
   </header>
 
   <main>
-    <section class="section intro" aria-labelledby="games-title">
-      <h1 id="games-title">Games</h1>
-      <p>Discover colorful worlds, rewarding challenges and quick-to-play adventures.</p>
-      <div class="game-grid">
-        <a class="game-card" href="games/another-2d-platformer/">
-          <img src="assets/another-2d-platformer/a2dp_title.png" alt="Another 2D Platformer">
-          <div class="game-card-content">
-            <h3>Another 2D Platformer</h3>
-            <p>A free pixel-art platform adventure.</p>
+    <!-- Hero Section -->
+    <section class="hero-home">
+      <div class="hero-home-inner">
+        <h1>Retro soul. Modern polish.</h1>
+        <p class="hero-lead">We craft vibrant pixel-art adventures and reflex-driven arcade games built for quick fun and lasting challenge on mobile devices.</p>
+        <div class="button-group">
+          <a class="button button-primary" href="#games">
+            <span>Explore Games</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
+          </a>
+          <a class="button button-secondary" href="https://play.google.com/store/apps/dev?id=7077269128557918003" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.609 1.814L13.792 12 3.61 22.186a1.954 1.954 0 0 1-.22-.919V2.733c0-.342.08-.66.219-.919zm11.238 11.241l2.368 2.367-11.77 6.643 9.402-9.01zm0-2.11L5.445 1.935l11.77 6.643-2.368 2.367zm1.488 1.055l3.87 2.184c.789.445.789 1.17 0 1.615l-3.87 2.184-2.5-2.492 2.5-2.491z"/></svg>
+            <span>Google Play</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Games Showcase Section -->
+    <section class="section" id="games" aria-labelledby="games-heading">
+      <div class="section-header text-center">
+        <h2 id="games-heading">Featured Titles</h2>
+        <p>Discover our creations on Google Play. Each game is designed with focused mechanics, vibrant aesthetics, and rewarding gameplay.</p>
+      </div>
+
+      <div class="games-grid">
+        <!-- Card 1: Another 2D Platformer -->
+        <a class="game-showcase-card" href="games/another-2d-platformer/">
+          <div class="game-card-media">
+            <img src="assets/another-2d-platformer/a2dp_title.png" alt="Another 2D Platformer artwork">
+          </div>
+          <div class="game-card-body">
+            <h3>
+              <span>Another 2D Platformer</span>
+            </h3>
+            <p>A classic pixel-art platform adventure. Run, jump, avoid traps and collect coins across 16 handcrafted levels filled with secrets and stars.</p>
+            <div class="card-tags">
+              <span class="tag-chip">Platformer</span>
+              <span class="tag-chip">16 Levels</span>
+              <span class="tag-chip">Pixel Art</span>
+              <span class="tag-chip">Android</span>
+            </div>
           </div>
         </a>
-        <a class="game-card" href="games/shield-defender/">
-          <img src="assets/shield-defender/sd_title.png" alt="Shield Defender">
-          <div class="game-card-content">
-            <h3>Shield Defender</h3>
-            <p>An arcade reflex game: defend yourself against four enemies, chase a higher score and compete for the records.</p>
+
+        <!-- Card 2: Shield Defender -->
+        <a class="game-showcase-card" href="games/shield-defender/">
+          <div class="game-card-media">
+            <img src="assets/shield-defender/sd_title.png" alt="Shield Defender artwork">
+          </div>
+          <div class="game-card-body">
+            <h3>
+              <span>Shield Defender</span>
+            </h3>
+            <p>An intense test of speed and focus. Shield against projectiles fired by four surrounding enemies, survive escalating rounds and climb high score leaderboards.</p>
+            <div class="card-tags">
+              <span class="tag-chip">Reflex Arcade</span>
+              <span class="tag-chip">Score Attack</span>
+              <span class="tag-chip">Instant Action</span>
+              <span class="tag-chip">Android</span>
+            </div>
           </div>
         </a>
       </div>
     </section>
   </main>
 
-  <footer>
-    <p>&copy; 2026 DejaVu Softworks</p>
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <h4>DejaVu Softworks</h4>
+        <p>Independent game studio crafting colorful adventures and arcade challenges for players around the world.</p>
+      </div>
+
+      <div class="footer-col">
+        <h5>Catalogue</h5>
+        <ul class="footer-links">
+          <li><a href="games/another-2d-platformer/">Another 2D Platformer</a></li>
+          <li><a href="games/shield-defender/">Shield Defender</a></li>
+          <li><a href="https://play.google.com/store/apps/dev?id=7077269128557918003" target="_blank" rel="noopener noreferrer">All Android Games ↗</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h5>Studio & Legal</h5>
+        <ul class="footer-links">
+          <li><a href="privacy.html">Privacy Policy</a></li>
+          <li><a href="https://www.instagram.com/zeroretr0/" target="_blank" rel="noopener noreferrer">Instagram ↗</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; 2026 DejaVu Softworks. All rights reserved.</p>
+      <p>Crafted with passion for classic games.</p>
+    </div>
   </footer>
 </body>
 </html>
