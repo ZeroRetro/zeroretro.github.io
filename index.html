@@ -1,139 +1,692 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="DejaVu Softworks is an independent game studio crafting colorful pixel-art adventures and intense arcade experiences for mobile.">
-  <meta name="theme-color" content="#080c14">
-  <meta property="og:title" content="DejaVu Softworks | Indie Game Studio">
-  <meta property="og:description" content="Discover vibrant worlds, rewarding challenges, and quick-to-play mobile adventures.">
-  <meta property="og:image" content="assets/another-2d-platformer/a2dp_title.png">
-  <meta property="og:type" content="website">
-  <title>DejaVu Softworks | Indie Game Studio</title>
-  <link rel="icon" href="assets/another-2d-platformer/a2dp_icon.png">
-  <link rel="stylesheet" href="styles.css?v=2026">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DejaVu Softworks — Indie Game Studio</title>
+  <meta name="description" content="DejaVu Softworks is an independent game studio developing compact platformers and reflex-based arcade games, including Another 2D Platformer and Shield Defender." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://zeroretro.github.io/" />
+  <meta property="og:site_name" content="DejaVu Softworks" />
+  <meta property="og:url" content="https://zeroretro.github.io/" />
+  <meta property="og:title" content="DejaVu Softworks — Indie Game Studio" />
+  <meta property="og:description" content="Published indie games by DejaVu Softworks: Another 2D Platformer and Shield Defender." />
+  <meta property="og:image" content="https://zeroretro.github.io/assets/another-2d-platformer/a2dp_title.png" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="DejaVu Softworks — Indie Game Studio" />
+  <meta name="twitter:description" content="Published indie games by DejaVu Softworks: Another 2D Platformer and Shield Defender." />
+  <meta name="twitter:image" content="https://zeroretro.github.io/assets/another-2d-platformer/a2dp_title.png" />
+  <meta name="theme-color" content="#0B0C10" />
+  <link rel="icon" href="assets/another-2d-platformer/a2dp_icon.png" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "name": "DejaVu Softworks",
+        "url": "https://zeroretro.github.io/",
+        "logo": "https://zeroretro.github.io/assets/another-2d-platformer/a2dp_icon.png",
+        "sameAs": [
+          "https://play.google.com/store/apps/dev?id=7077269128557918003",
+          "https://www.instagram.com/zeroretr0/"
+        ]
+      },
+      {
+        "@type": "ItemList",
+        "name": "Published Games by DejaVu Softworks",
+        "itemListElement": [
+          {
+            "@type": "VideoGame",
+            "position": 1,
+            "name": "Another 2D Platformer",
+            "url": "https://zeroretro.github.io/games/another-2d-platformer/",
+            "image": "https://zeroretro.github.io/assets/another-2d-platformer/a2dp_title.png",
+            "genre": "Platformer"
+          },
+          {
+            "@type": "VideoGame",
+            "position": 2,
+            "name": "Shield Defender",
+            "url": "https://zeroretro.github.io/games/shield-defender/",
+            "image": "https://zeroretro.github.io/assets/shield-defender/sd_title.png",
+            "genre": "Arcade"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <!-- Google Fonts: Space Grotesk (Headings), Inter (Body), JetBrains Mono (Metadata & Specs) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN (no build step required for GitHub Pages) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#0B0C10',
+            surface: '#13151B',
+            surfaceElev: '#181B23',
+            ink: '#F3F4F6',
+            slateMuted: '#949BA8',
+            accent: '#FF6B35',
+            accentHover: '#FF8050',
+          },
+          fontFamily: {
+            display: ['"Space Grotesk"', 'system-ui', 'sans-serif'],
+            sans: ['"Inter"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <link rel="stylesheet" href="styles.css?v=2026" />
 </head>
-<body>
-  <!-- Navigation Bar -->
-  <header class="site-header">
-    <nav class="nav" aria-label="Primary navigation">
-      <a class="brand" href="./" aria-label="DejaVu Softworks Homepage">
-        <span class="brand-icon">
-          <img src="assets/another-2d-platformer/a2dp_icon.png" alt="DejaVu Softworks logo" width="36" height="36">
+<body class="min-h-screen flex flex-col bg-obsidian text-ink font-sans antialiased selection:bg-accent/30 selection:text-ink overflow-x-hidden">
+
+  <!-- Background Layers -->
+  <div class="fixed inset-0 pointer-events-none bg-editorial-grid opacity-80 -z-20"></div>
+  <div class="fixed inset-0 pointer-events-none hero-ambient -z-10"></div>
+
+  <!-- ===================================================================== -->
+  <!-- 1. FLOATING GLASSMORPHISM NAVBAR                                      -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-40 glass-nav border-b border-white/[0.08]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <!-- Left: Official Studio Logo + Wordmark -->
+      <a href="./" class="flex items-center gap-3 group focus:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-lg p-1 -ml-1">
+        <span class="flex items-center justify-center w-8 h-8 rounded-lg bg-surfaceElev border border-white/[0.08] group-hover:border-accent/50 transition-colors overflow-hidden">
+          <img src="assets/another-2d-platformer/a2dp_icon.png" alt="DejaVu Softworks logo" width="32" height="32" class="pixel-art w-full h-full object-cover" />
         </span>
-        <span>DejaVu Softworks</span>
+        <span class="font-display font-semibold text-base tracking-tight text-ink">
+          DejaVu <span class="text-slateMuted font-medium">Softworks</span>
+        </span>
       </a>
-      <div class="nav-links">
-        <a class="nav-link" href="https://play.google.com/store/apps/dev?id=7077269128557918003" target="_blank" rel="noopener noreferrer">
-          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.609 1.814L13.792 12 3.61 22.186a1.954 1.954 0 0 1-.22-.919V2.733c0-.342.08-.66.219-.919zm11.238 11.241l2.368 2.367-11.77 6.643 9.402-9.01zm0-2.11L5.445 1.935l11.77 6.643-2.368 2.367zm1.488 1.055l3.87 2.184c.789.445.789 1.17 0 1.615l-3.87 2.184-2.5-2.492 2.5-2.491z"/></svg>
-          <span>Google Play</span>
-        </a>
-        <a class="nav-link" href="https://www.instagram.com/zeroretr0/" target="_blank" rel="noopener noreferrer">
-          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
-          <span>Instagram</span>
-        </a>
+
+      <!-- Right: Social Link + EN / ES Language Toggle -->
+      <div class="flex items-center gap-2 sm:gap-5">
+        <nav class="hidden sm:flex items-center gap-5 text-sm text-slateMuted" aria-label="Main navigation">
+          <a href="https://www.instagram.com/zeroretr0/" target="_blank" rel="noopener noreferrer" class="hover:text-ink transition-colors inline-flex items-center gap-1">
+            <span>Instagram</span><span class="font-mono text-xs text-slateMuted/80" aria-hidden="true">↗</span>
+          </a>
+        </nav>
+
+        <!-- EN / ES Toggle -->
+        <div class="inline-flex items-center p-0.5 rounded-lg bg-surface border border-white/[0.08] font-mono text-[11px]" role="group" aria-label="Language switcher">
+          <button id="lang-en" type="button" class="px-2.5 py-1 rounded-md font-medium transition-colors bg-white/[0.12] text-ink" aria-pressed="true">EN</button>
+          <button id="lang-es" type="button" class="px-2.5 py-1 rounded-md font-medium transition-colors text-slateMuted hover:text-ink" aria-pressed="false">ES</button>
+        </div>
+
+        <!-- Mobile Menu Toggle -->
+        <button id="mobile-menu-btn" type="button" class="sm:hidden p-2 rounded-lg border border-white/[0.08] bg-surface text-slateMuted hover:text-ink" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg id="menu-icon-open" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          <svg id="menu-icon-close" class="w-5 h-5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6l-12 12"/></svg>
+        </button>
       </div>
-    </nav>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-drawer" class="hidden sm:hidden border-t border-white/[0.08] bg-obsidian/95 px-4 py-3 space-y-1">
+      <a href="https://www.instagram.com/zeroretr0/" target="_blank" rel="noopener noreferrer" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm text-slateMuted hover:text-ink hover:bg-white/[0.05]">Instagram ↗</a>
+    </div>
   </header>
 
-  <main>
-    <!-- Hero Section -->
-    <section class="hero-home">
-      <div class="hero-home-inner">
-        <h1>Retro soul. Modern polish.</h1>
-        <p class="hero-lead">We craft vibrant pixel-art adventures and reflex-driven arcade games built for quick fun and lasting challenge on mobile devices.</p>
-        <div class="button-group">
-          <a class="button button-primary" href="#games">
-            <span>Explore Games</span>
-            <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
-          </a>
-          <a class="button button-secondary" href="https://play.google.com/store/apps/dev?id=7077269128557918003" target="_blank" rel="noopener noreferrer">
-            <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.609 1.814L13.792 12 3.61 22.186a1.954 1.954 0 0 1-.22-.919V2.733c0-.342.08-.66.219-.919zm11.238 11.241l2.368 2.367-11.77 6.643 9.402-9.01zm0-2.11L5.445 1.935l11.77 6.643-2.368 2.367zm1.488 1.055l3.87 2.184c.789.445.789 1.17 0 1.615l-3.87 2.184-2.5-2.492 2.5-2.491z"/></svg>
-            <span>Google Play</span>
-          </a>
+  <main id="top" class="flex-1">
+    <!-- =================================================================== -->
+    <!-- 2. GAMES SECTION (2-COLUMN BALANCED SHOWCASE)                       -->
+    <!-- =================================================================== -->
+    <section id="games" class="pt-12 pb-16 sm:pt-16 sm:pb-20">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <!-- Section Header -->
+        <div class="flex items-end justify-between gap-4 mb-10">
+          <div>
+            <div data-i18n="games.kicker" class="font-mono text-[11px] uppercase tracking-widest text-accent mb-2">CATALOG</div>
+            <h1 data-i18n="games.heading" class="font-display font-bold text-3xl sm:text-4xl tracking-tight text-ink">Published Games</h1>
+          </div>
+          <span data-i18n="games.count" class="hidden sm:inline-block font-mono text-xs uppercase tracking-wider text-slateMuted">2 TITLES</span>
+        </div>
+
+        <!-- 2-Column Equal-Width Grid -->
+        <div id="games-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+          <!-- Cards populated dynamically from GAMES registry -->
         </div>
       </div>
     </section>
 
-    <!-- Games Showcase Section -->
-    <section class="section" id="games" aria-labelledby="games-heading">
-      <div class="section-header text-center">
-        <h2 id="games-heading">Featured Titles</h2>
-        <p>Discover our creations on Google Play. Each game is designed with focused mechanics, vibrant aesthetics, and rewarding gameplay.</p>
-      </div>
-
-      <div class="games-grid">
-        <!-- Card 1: Another 2D Platformer -->
-        <a class="game-showcase-card" href="games/another-2d-platformer/">
-          <div class="game-card-media">
-            <img src="assets/another-2d-platformer/a2dp_title.png" alt="Another 2D Platformer artwork">
-          </div>
-          <div class="game-card-body">
-            <h3>
-              <span>Another 2D Platformer</span>
-            </h3>
-            <p>A classic pixel-art platform adventure. Run, jump, avoid traps and collect coins across 16 handcrafted levels filled with secrets and stars.</p>
-            <div class="card-tags">
-              <span class="tag-chip">Platformer</span>
-              <span class="tag-chip">16 Levels</span>
-              <span class="tag-chip">Pixel Art</span>
-              <span class="tag-chip">Android</span>
-            </div>
-          </div>
-        </a>
-
-        <!-- Card 2: Shield Defender -->
-        <a class="game-showcase-card" href="games/shield-defender/">
-          <div class="game-card-media">
-            <img src="assets/shield-defender/sd_title.png" alt="Shield Defender artwork">
-          </div>
-          <div class="game-card-body">
-            <h3>
-              <span>Shield Defender</span>
-            </h3>
-            <p>An intense test of speed and focus. Shield against projectiles fired by four surrounding enemies, survive escalating rounds and climb high score leaderboards.</p>
-            <div class="card-tags">
-              <span class="tag-chip">Reflex Arcade</span>
-              <span class="tag-chip">Score Attack</span>
-              <span class="tag-chip">Instant Action</span>
-              <span class="tag-chip">Android</span>
-            </div>
-          </div>
-        </a>
+    <!-- =================================================================== -->
+    <!-- 3. COMPACT STUDIO INFO STRIP (MINIMALIST, FACTUAL)                  -->
+    <!-- =================================================================== -->
+    <section class="pb-16 sm:pb-24">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+        <div class="rounded-2xl bg-surface border border-white/[0.08] p-6 sm:p-7">
+          <p data-i18n="studio.summary" class="text-sm sm:text-base text-slateMuted leading-relaxed max-w-3xl">
+            DejaVu Softworks is an independent studio focused on compact, mechanics-first games with clear rules and responsive controls.
+          </p>
+        </div>
       </div>
     </section>
   </main>
 
-  <!-- Site Footer -->
-  <footer class="site-footer">
-    <div class="footer-inner">
-      <div class="footer-brand">
-        <h4>DejaVu Softworks</h4>
-        <p>Independent game studio crafting colorful adventures and arcade challenges for players around the world.</p>
+  <!-- ===================================================================== -->
+  <!-- 4. CLEAN FOOTER (NO DUPLICATE HEADER LINKS)                           -->
+  <!-- ===================================================================== -->
+  <footer class="border-t border-white/[0.08] bg-surface/50 py-8">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      <!-- Left: Official Logo + Copyright -->
+      <div class="flex items-center gap-3">
+        <span class="flex items-center justify-center w-7 h-7 rounded-md bg-surfaceElev border border-white/[0.08] overflow-hidden">
+          <img src="assets/another-2d-platformer/a2dp_icon.png" alt="DejaVu Softworks logo" width="28" height="28" class="pixel-art w-full h-full object-cover" />
+        </span>
+        <span class="font-mono text-xs text-slateMuted">© 2026 DejaVu Softworks</span>
       </div>
 
-      <div class="footer-col">
-        <h5>Catalogue</h5>
-        <ul class="footer-links">
-          <li><a href="games/another-2d-platformer/">Another 2D Platformer</a></li>
-          <li><a href="games/shield-defender/">Shield Defender</a></li>
-          <li><a href="https://play.google.com/store/apps/dev?id=7077269128557918003" target="_blank" rel="noopener noreferrer">All Android Games ↗</a></li>
-        </ul>
+      <!-- Right: Game Quick Links, Developer Page & Privacy Policy -->
+      <div class="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-slateMuted">
+        <button type="button" data-open-game="platformer" class="hover:text-ink transition-colors">Another 2D Platformer</button>
+        <button type="button" data-open-game="shield" class="hover:text-ink transition-colors">Shield Defender</button>
+        <a href="https://play.google.com/store/apps/dev?id=7077269128557918003" target="_blank" rel="noopener noreferrer" class="hover:text-ink transition-colors">Google Play ↗</a>
+        <a href="privacy.html" data-i18n="footer.privacy" class="hover:text-accent transition-colors underline underline-offset-4 decoration-white/20 hover:decoration-accent">Privacy Policy</a>
       </div>
-
-      <div class="footer-col">
-        <h5>Studio & Legal</h5>
-        <ul class="footer-links">
-          <li><a href="privacy.html">Privacy Policy</a></li>
-          <li><a href="https://www.instagram.com/zeroretr0/" target="_blank" rel="noopener noreferrer">Instagram ↗</a></li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="footer-bottom">
-      <p>&copy; 2026 DejaVu Softworks. All rights reserved.</p>
-      <p>Crafted with passion for classic games.</p>
     </div>
   </footer>
+
+  <!-- ===================================================================== -->
+  <!-- 5. GAME DETAIL MODAL (DEDICATED TOP HEADER + VISIBLE CLOSE BUTTON)    -->
+  <!-- ===================================================================== -->
+  <div id="game-modal" class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-obsidian/80 backdrop-blur-md" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true">
+    <div class="modal-panel relative w-full max-w-2xl max-h-[90vh] flex flex-col rounded-2xl bg-surface border border-white/[0.12] shadow-[0_30px_80px_-15px_rgba(0,0,0,0.95)] overflow-hidden">
+
+      <!-- Dedicated Modal Header Bar (Always Visible, High-Contrast Close Button) -->
+      <div class="shrink-0 flex items-center justify-between gap-4 px-5 py-3.5 bg-surfaceElev border-b border-white/[0.08]">
+        <div class="flex items-center gap-3 min-w-0">
+          <img id="modal-icon" src="" alt="" width="36" height="36" class="pixel-art w-9 h-9 rounded-lg border border-white/[0.1] bg-obsidian shrink-0 object-cover" />
+          <div class="min-w-0">
+            <div id="modal-tags" class="font-mono text-[10px] uppercase tracking-wider text-accent leading-snug">PLATFORMER · 16 LEVELS · PIXEL ART</div>
+            <h3 id="modal-title" class="font-display font-bold text-lg sm:text-xl text-ink tracking-tight leading-tight">Game Title</h3>
+          </div>
+        </div>
+
+        <button id="modal-close-btn" type="button" class="shrink-0 inline-flex items-center justify-center w-9 h-9 rounded-lg bg-obsidian hover:bg-white/[0.08] border border-white/[0.16] hover:border-accent/60 text-ink transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent" aria-label="Close modal">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- Scrollable Modal Body -->
+      <div class="overflow-y-auto flex-1">
+        <!-- Main Artwork / Screenshot Viewer -->
+        <div class="bg-[#08090D] border-b border-white/[0.08]">
+          <div class="relative aspect-video overflow-hidden flex items-center justify-center">
+            <img id="modal-main-img" src="" alt="" class="pixel-art w-full h-full object-contain block" />
+          </div>
+          <!-- Thumbnail Strip -->
+          <div id="modal-thumbs" class="no-scrollbar flex items-center gap-2 px-5 py-2.5 bg-surfaceElev/80 border-t border-white/[0.08] overflow-x-auto">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+
+        <!-- Modal Details -->
+        <div class="p-5 sm:p-6 space-y-5">
+          <p id="modal-description" class="text-sm sm:text-base text-slateMuted leading-relaxed"></p>
+
+          <!-- Mechanics Breakdown (3 Short Factual Bullet Points) -->
+          <div class="space-y-2.5">
+            <h4 data-i18n="modal.mechanics" class="font-mono text-xs uppercase tracking-wider text-ink">Mechanics</h4>
+            <ul id="modal-mechanics-list" class="space-y-2 text-sm text-slateMuted">
+              <!-- Populated dynamically -->
+            </ul>
+          </div>
+
+          <!-- Clean 2x2 Technical Spec Grid -->
+          <div class="rounded-xl bg-surfaceElev border border-white/[0.08] grid grid-cols-2 divide-x divide-y divide-white/[0.08] overflow-hidden">
+            <div class="p-3.5">
+              <div data-i18n="spec.genre" class="font-mono text-[10px] uppercase tracking-wider text-slateMuted">Genre</div>
+              <div id="modal-spec-genre" class="font-mono text-xs text-ink mt-1 font-medium">—</div>
+            </div>
+            <div class="p-3.5">
+              <div data-i18n="spec.visual" class="font-mono text-[10px] uppercase tracking-wider text-slateMuted">Visual Style</div>
+              <div id="modal-spec-visual" class="font-mono text-xs text-ink mt-1 font-medium">—</div>
+            </div>
+            <div class="p-3.5">
+              <div data-i18n="spec.scope" class="font-mono text-[10px] uppercase tracking-wider text-slateMuted">Format / Scope</div>
+              <div id="modal-spec-scope" class="font-mono text-xs text-ink mt-1 font-medium">—</div>
+            </div>
+            <div class="p-3.5">
+              <div data-i18n="spec.store" class="font-mono text-[10px] uppercase tracking-wider text-slateMuted">Store</div>
+              <div id="modal-spec-store" class="font-mono text-xs text-ink mt-1 font-medium">—</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sticky Modal Footer -->
+      <div class="shrink-0 px-5 py-3.5 bg-surfaceElev border-t border-white/[0.08] flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-3">
+          <a id="modal-play-link" href="" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-accent hover:bg-accentHover text-obsidian font-display font-semibold text-sm transition-colors">
+            <span data-i18n="modal.openPlay">Get on Google Play</span>
+            <span class="font-mono text-xs" aria-hidden="true">↗</span>
+          </a>
+          <a id="modal-page-link" href="" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-surface hover:bg-white/[0.08] border border-white/[0.08] font-mono text-xs uppercase tracking-wider text-ink transition-colors">
+            <span data-i18n="modal.fullPage">Full Page</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+        <button id="modal-dismiss-btn" type="button" data-i18n="modal.close" class="px-4 py-2.5 rounded-xl bg-surface hover:bg-white/[0.08] border border-white/[0.08] font-mono text-xs uppercase tracking-wider text-slateMuted hover:text-ink transition-colors">
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- APPLICATION SCRIPT: I18N, REAL GAME DATA, INTERACTIONS & MODAL        -->
+  <!-- ===================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* -------------------------------------------------------------------
+       * 1. LOCALIZATION DICTIONARY (EN / ES) — DIRECT & FACTUAL
+       * ------------------------------------------------------------------- */
+      const I18N = {
+        en: {
+          'doc.title': 'DejaVu Softworks — Indie Game Studio',
+          'games.kicker': 'CATALOG',
+          'games.heading': 'Published Games',
+          'games.count': '2 TITLES',
+          'card.details': 'Details',
+          'studio.summary': 'DejaVu Softworks is an independent studio focused on compact, mechanics-first games with clear rules and responsive controls.',
+          'footer.privacy': 'Privacy Policy',
+          'modal.mechanics': 'Mechanics',
+          'spec.genre': 'Genre',
+          'spec.visual': 'Visual Style',
+          'spec.scope': 'Format / Scope',
+          'spec.store': 'Store',
+          'modal.openPlay': 'Get on Google Play',
+          'modal.fullPage': 'Full Page',
+          'modal.close': 'Close'
+        },
+        es: {
+          'doc.title': 'DejaVu Softworks — Estudio de videojuegos indie',
+          'games.kicker': 'CATÁLOGO',
+          'games.heading': 'Juegos publicados',
+          'games.count': '2 TÍTULOS',
+          'card.details': 'Detalles',
+          'studio.summary': 'DejaVu Softworks es un estudio independiente centrado en juegos compactos con reglas claras y controles precisos.',
+          'footer.privacy': 'Política de privacidad',
+          'modal.mechanics': 'Mecánicas',
+          'spec.genre': 'Género',
+          'spec.visual': 'Estilo visual',
+          'spec.scope': 'Formato / Alcance',
+          'spec.store': 'Tienda',
+          'modal.openPlay': 'Ver en Google Play',
+          'modal.fullPage': 'Ficha completa',
+          'modal.close': 'Cerrar'
+        }
+      };
+
+      /* -------------------------------------------------------------------
+       * 2. PUBLISHED GAMES REGISTRY (ONLY THE 2 PUBLISHED TITLES)
+       * ------------------------------------------------------------------- */
+      const GAMES = [
+        {
+          id: 'platformer',
+          title: 'Another 2D Platformer',
+          icon: 'assets/another-2d-platformer/a2dp_icon.png',
+          titleArt: 'assets/another-2d-platformer/a2dp_title.png',
+          gallery: [
+            'assets/another-2d-platformer/a2dp_title.png',
+            'assets/another-2d-platformer/a2dp_1.png',
+            'assets/another-2d-platformer/a2dp_2.png',
+            'assets/another-2d-platformer/a2dp_3.png',
+            'assets/another-2d-platformer/a2dp_4.png',
+            'assets/another-2d-platformer/a2dp_5.png',
+            'assets/another-2d-platformer/a2dp_6.png',
+            'assets/another-2d-platformer/a2dp_7.png'
+          ],
+          pageUrl: 'games/another-2d-platformer/',
+          playUrl: 'https://play.google.com/store/apps/details?id=com.DejaVuSoftworks.Another2DPlatformer',
+          tags: {
+            en: ['PLATFORMER', '16 LEVELS', 'PIXEL ART'],
+            es: ['PLATAFORMAS', '16 NIVELES', 'PIXEL ART']
+          },
+          description: {
+            en: '2D pixel-art platformer across 16 handcrafted levels. Run, jump, avoid traps, and collect coins and stars.',
+            es: 'Plataformas 2D en pixel art con 16 niveles diseñados a mano. Corre, salta, esquiva trampas y recoge monedas y estrellas.'
+          },
+          mechanics: {
+            en: [
+              '16 self-contained levels with progressive obstacle layouts and enemy patterns.',
+              'Direct movement and jump controls built for consistent platforming.',
+              'Coin collection and 3-star completion rating on every stage.'
+            ],
+            es: [
+              '16 niveles cerrados con diseño progresivo de obstáculos y patrones enemigos.',
+              'Controles directos de movimiento y salto con respuesta consistente.',
+              'Recolección de monedas y valoración de hasta 3 estrellas en cada fase.'
+            ]
+          },
+          specs: {
+            genre: { en: '2D Platformer', es: 'Plataformas 2D' },
+            visual: { en: '2D Pixel Art', es: 'Pixel Art 2D' },
+            scope: { en: '16 Handcrafted Levels', es: '16 niveles a mano' },
+            store: { en: 'Google Play', es: 'Google Play' }
+          }
+        },
+        {
+          id: 'shield',
+          title: 'Shield Defender',
+          icon: 'assets/shield-defender/sd_icon.png',
+          titleArt: 'assets/shield-defender/sd_title.png',
+          gallery: [
+            'assets/shield-defender/sd_title.png',
+            'assets/shield-defender/sd_1.png',
+            'assets/shield-defender/sd_2.png',
+            'assets/shield-defender/sd_3.png',
+            'assets/shield-defender/sd_4.png'
+          ],
+          pageUrl: 'games/shield-defender/',
+          playUrl: 'https://play.google.com/store/apps/details?id=com.DejaVuSoftworks.ShieldDefender',
+          tags: {
+            en: ['REFLEX ARCADE', 'SCORE ATTACK'],
+            es: ['ARCADE REFLEJOS', 'SCORE ATTACK']
+          },
+          description: {
+            en: 'Top-down reflex arcade game. Block projectiles fired from four surrounding enemies, survive faster rounds, and chase high scores.',
+            es: 'Arcade de reflejos en vista cenital. Bloquea proyectiles disparados desde cuatro direcciones, aguanta rondas más rápidas y supera tu récord.'
+          },
+          mechanics: {
+            en: [
+              'Four surrounding enemies firing projectiles toward the center.',
+              'Instant 4-way shield orientation to deflect incoming shots.',
+              'Escalating projectile speed with immediate round restarts for score chasing.'
+            ],
+            es: [
+              'Cuatro enemigos en el perímetro disparando proyectiles hacia el centro.',
+              'Orientación instantánea del escudo en 4 direcciones para desviar disparos.',
+              'Velocidad creciente y reinicio inmediato entre partidas para buscar récords.'
+            ]
+          },
+          specs: {
+            genre: { en: 'Reflex Arcade', es: 'Arcade de reflejos' },
+            visual: { en: '2D Arcade', es: 'Arcade 2D' },
+            scope: { en: 'Endless Score Attack', es: 'Rondas infinitas / Récord' },
+            store: { en: 'Google Play', es: 'Google Play' }
+          }
+        }
+      ];
+
+      /* -------------------------------------------------------------------
+       * 3. APPLICATION STATE
+       * ------------------------------------------------------------------- */
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      const state = {
+        lang: 'en',
+        activeModalGameId: null,
+        lastFocusedEl: null
+      };
+
+      /* -------------------------------------------------------------------
+       * 4. RENDER 2-COLUMN GAMES SHOWCASE
+       * ------------------------------------------------------------------- */
+      const gamesGrid = document.getElementById('games-grid');
+
+      function renderGameCards() {
+        gamesGrid.innerHTML = '';
+        const lang = state.lang;
+
+        GAMES.forEach((game) => {
+          const card = document.createElement('article');
+          card.className = 'game-card group rounded-2xl bg-surface overflow-hidden flex flex-col cursor-pointer';
+
+          const tagsHtml = game.tags[lang]
+            .map((tag) => `<span>${tag}</span>`)
+            .join('<span class="text-white/20">·</span>');
+
+          card.innerHTML = `
+            <!-- Visual Header: Real Game Artwork -->
+            <div class="relative aspect-[2/1] bg-[#08090D] overflow-hidden border-b border-white/[0.08]">
+              <img src="${game.titleArt}" alt="${game.title} artwork" loading="lazy" class="pixel-art artwork-zoom w-full h-full object-cover block" />
+            </div>
+
+            <!-- Card Body -->
+            <div class="p-6 sm:p-7 flex-1 flex flex-col justify-between gap-6">
+              <div class="space-y-3">
+                <div class="flex flex-wrap items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-slateMuted">
+                  ${tagsHtml}
+                </div>
+                <div class="flex items-center gap-3">
+                  <img src="${game.icon}" alt="" width="36" height="36" loading="lazy" class="pixel-art w-9 h-9 rounded-lg border border-white/[0.08] bg-surfaceElev shrink-0 object-cover" />
+                  <h2 class="font-display font-bold text-2xl text-ink tracking-tight">${game.title}</h2>
+                </div>
+                <p class="text-sm sm:text-base text-slateMuted leading-relaxed">${game.description[lang]}</p>
+              </div>
+
+              <!-- Footer Action Row -->
+              <div class="pt-4 border-t border-white/[0.08] flex items-center justify-between gap-4">
+                <button type="button" class="details-btn inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider text-ink hover:text-accent transition-colors">
+                  <span>${I18N[lang]['card.details']}</span>
+                  <span aria-hidden="true">→</span>
+                </button>
+                <a href="${game.playUrl}" target="_blank" rel="noopener noreferrer" class="play-ext-link inline-flex items-center gap-1 font-mono text-xs uppercase tracking-wider text-slateMuted hover:text-ink transition-colors">
+                  <span>Google Play</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </div>
+          `;
+
+          const playLink = card.querySelector('.play-ext-link');
+          playLink.addEventListener('click', (e) => e.stopPropagation());
+
+          const detailsBtn = card.querySelector('.details-btn');
+          detailsBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            openGameModal(game.id, detailsBtn);
+          });
+
+          card.addEventListener('click', () => openGameModal(game.id, detailsBtn));
+
+          gamesGrid.appendChild(card);
+        });
+      }
+
+      /* -------------------------------------------------------------------
+       * 5. GAME DETAIL MODAL
+       * ------------------------------------------------------------------- */
+      const gameModal = document.getElementById('game-modal');
+      const modalMainImg = document.getElementById('modal-main-img');
+      const modalThumbs = document.getElementById('modal-thumbs');
+      const modalCloseBtn = document.getElementById('modal-close-btn');
+      const modalDismissBtn = document.getElementById('modal-dismiss-btn');
+
+      function setModalImage(src, alt) {
+        modalMainImg.src = src;
+        modalMainImg.alt = alt;
+        modalThumbs.querySelectorAll('button').forEach((btn) => {
+          const active = btn.dataset.src === src;
+          btn.classList.toggle('border-accent', active);
+          btn.classList.toggle('opacity-100', active);
+          btn.classList.toggle('border-white/10', !active);
+          btn.classList.toggle('opacity-60', !active);
+        });
+      }
+
+      function populateGameModal(gameId) {
+        const game = GAMES.find((g) => g.id === gameId);
+        if (!game) return;
+        const lang = state.lang;
+
+        document.getElementById('modal-icon').src = game.icon;
+        document.getElementById('modal-icon').alt = `${game.title} icon`;
+        document.getElementById('modal-tags').textContent = game.tags[lang].join(' · ');
+        document.getElementById('modal-title').textContent = game.title;
+        document.getElementById('modal-description').textContent = game.description[lang];
+
+        modalThumbs.innerHTML = game.gallery
+          .map((src, idx) => `
+            <button type="button" data-src="${src}" class="shrink-0 w-16 h-10 rounded-md overflow-hidden border border-white/10 opacity-60 hover:opacity-100 transition-opacity bg-[#08090D] focus:outline-none focus-visible:ring-2 focus-visible:ring-accent" aria-label="${game.title} image ${idx + 1}">
+              <img src="${src}" alt="" class="pixel-art w-full h-full object-cover block" loading="lazy" />
+            </button>
+          `)
+          .join('');
+
+        modalThumbs.querySelectorAll('button').forEach((btn, idx) => {
+          btn.addEventListener('click', () => {
+            setModalImage(btn.dataset.src, `${game.title} preview ${idx + 1}`);
+          });
+        });
+
+        setModalImage(game.gallery[0], `${game.title} artwork`);
+
+        const list = document.getElementById('modal-mechanics-list');
+        list.innerHTML = game.mechanics[lang]
+          .map((item) => `
+            <li class="flex items-start gap-2.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-accent mt-2 shrink-0"></span>
+              <span>${item}</span>
+            </li>
+          `)
+          .join('');
+
+        document.getElementById('modal-spec-genre').textContent = game.specs.genre[lang];
+        document.getElementById('modal-spec-visual').textContent = game.specs.visual[lang];
+        document.getElementById('modal-spec-scope').textContent = game.specs.scope[lang];
+        document.getElementById('modal-spec-store').textContent = game.specs.store[lang];
+        document.getElementById('modal-play-link').href = game.playUrl;
+        document.getElementById('modal-page-link').href = game.pageUrl;
+      }
+
+      function openGameModal(gameId, triggerEl) {
+        state.activeModalGameId = gameId;
+        state.lastFocusedEl = triggerEl || document.activeElement;
+        populateGameModal(gameId);
+
+        gameModal.classList.add('is-open');
+        gameModal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+        modalCloseBtn.focus();
+      }
+
+      function closeGameModal() {
+        state.activeModalGameId = null;
+        gameModal.classList.remove('is-open');
+        gameModal.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+        if (state.lastFocusedEl && typeof state.lastFocusedEl.focus === 'function') {
+          state.lastFocusedEl.focus();
+        }
+      }
+
+      modalCloseBtn.addEventListener('click', closeGameModal);
+      modalDismissBtn.addEventListener('click', closeGameModal);
+      gameModal.addEventListener('click', (e) => {
+        if (e.target === gameModal) closeGameModal();
+      });
+
+      document.querySelectorAll('[data-open-game]').forEach((btn) => {
+        btn.addEventListener('click', () => openGameModal(btn.dataset.openGame, btn));
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && gameModal.classList.contains('is-open')) {
+          closeGameModal();
+        }
+      });
+
+      /* -------------------------------------------------------------------
+       * 6. LANGUAGE SWITCHER (EN / ES) & MOBILE DRAWER
+       * ------------------------------------------------------------------- */
+      const langEnBtn = document.getElementById('lang-en');
+      const langEsBtn = document.getElementById('lang-es');
+
+      function applyLanguage(lang) {
+        state.lang = lang;
+        document.documentElement.lang = lang;
+        if (I18N[lang]['doc.title']) document.title = I18N[lang]['doc.title'];
+
+        const isEn = lang === 'en';
+        langEnBtn.setAttribute('aria-pressed', String(isEn));
+        langEsBtn.setAttribute('aria-pressed', String(!isEn));
+        langEnBtn.className = `px-2.5 py-1 rounded-md font-medium transition-colors ${isEn ? 'bg-white/[0.12] text-ink' : 'text-slateMuted hover:text-ink'}`;
+        langEsBtn.className = `px-2.5 py-1 rounded-md font-medium transition-colors ${!isEn ? 'bg-white/[0.12] text-ink' : 'text-slateMuted hover:text-ink'}`;
+
+        document.querySelectorAll('[data-i18n]').forEach((el) => {
+          const key = el.getAttribute('data-i18n');
+          if (I18N[lang][key] !== undefined) {
+            el.textContent = I18N[lang][key];
+          }
+        });
+
+        renderGameCards();
+
+        if (state.activeModalGameId) {
+          populateGameModal(state.activeModalGameId);
+        }
+      }
+
+      langEnBtn.addEventListener('click', () => applyLanguage('en'));
+      langEsBtn.addEventListener('click', () => applyLanguage('es'));
+
+      // Mobile Menu Drawer
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileDrawer = document.getElementById('mobile-drawer');
+      const menuIconOpen = document.getElementById('menu-icon-open');
+      const menuIconClose = document.getElementById('menu-icon-close');
+
+      function toggleMobileMenu(forceClose) {
+        const shouldOpen = forceClose ? false : mobileDrawer.classList.contains('hidden');
+        mobileDrawer.classList.toggle('hidden', !shouldOpen);
+        menuIconOpen.classList.toggle('hidden', shouldOpen);
+        menuIconClose.classList.toggle('hidden', !shouldOpen);
+        mobileMenuBtn.setAttribute('aria-expanded', String(shouldOpen));
+      }
+
+      mobileMenuBtn.addEventListener('click', () => toggleMobileMenu(false));
+      document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+        link.addEventListener('click', () => toggleMobileMenu(true));
+      });
+
+      /* -------------------------------------------------------------------
+       * 7. SCROLL REVEAL
+       * ------------------------------------------------------------------- */
+      function initScrollReveal() {
+        const els = document.querySelectorAll('.reveal');
+        if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+          els.forEach((el) => el.classList.add('is-visible'));
+          return;
+        }
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.1 }
+        );
+        els.forEach((el) => observer.observe(el));
+      }
+
+      window.addEventListener('DOMContentLoaded', () => {
+        renderGameCards();
+        initScrollReveal();
+      });
+    })();
+  </script>
 </body>
 </html>

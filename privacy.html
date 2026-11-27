@@ -1,122 +1,302 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Privacy Policy for DejaVu Softworks games, detailing data practices, advertising, and user choices.">
-  <meta name="theme-color" content="#080c14">
-  <title>Privacy Policy | DejaVu Softworks</title>
-  <link rel="icon" href="assets/another-2d-platformer/a2dp_icon.png">
-  <link rel="stylesheet" href="styles.css?v=2026">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — DejaVu Softworks</title>
+  <meta name="description" content="Privacy Policy for DejaVu Softworks games, detailing data practices, advertising, and user choices." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://zeroretro.github.io/privacy.html" />
+  <meta property="og:site_name" content="DejaVu Softworks" />
+  <meta property="og:url" content="https://zeroretro.github.io/privacy.html" />
+  <meta property="og:title" content="Privacy Policy — DejaVu Softworks" />
+  <meta property="og:description" content="Privacy Policy for published games by DejaVu Softworks." />
+  <meta property="og:image" content="https://zeroretro.github.io/assets/another-2d-platformer/a2dp_title.png" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Privacy Policy — DejaVu Softworks" />
+  <meta name="twitter:description" content="Privacy Policy for published games by DejaVu Softworks." />
+  <meta name="twitter:image" content="https://zeroretro.github.io/assets/another-2d-platformer/a2dp_title.png" />
+  <meta name="theme-color" content="#0B0C10" />
+  <link rel="icon" href="assets/another-2d-platformer/a2dp_icon.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#0B0C10',
+            surface: '#13151B',
+            surfaceElev: '#181B23',
+            ink: '#F3F4F6',
+            slateMuted: '#949BA8',
+            accent: '#FF6B35',
+            accentHover: '#FF8050',
+          },
+          fontFamily: {
+            display: ['"Space Grotesk"', 'system-ui', 'sans-serif'],
+            sans: ['"Inter"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="stylesheet" href="styles.css?v=2026" />
 </head>
-<body>
-  <!-- Header / Navigation -->
-  <header class="site-header">
-    <nav class="nav" aria-label="Primary navigation">
-      <a class="brand" href="./" aria-label="Back to DejaVu Softworks Homepage">
-        <span class="brand-icon">
-          <img src="assets/another-2d-platformer/a2dp_icon.png" alt="DejaVu Softworks logo" width="36" height="36">
+<body class="min-h-screen flex flex-col bg-obsidian text-ink font-sans antialiased selection:bg-accent/30 selection:text-ink overflow-x-hidden">
+
+  <div class="fixed inset-0 pointer-events-none bg-editorial-grid opacity-80 -z-20"></div>
+  <div class="fixed inset-0 pointer-events-none hero-ambient -z-10"></div>
+
+  <!-- Navbar -->
+  <header class="sticky top-0 z-40 glass-nav border-b border-white/[0.08]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="./" class="flex items-center gap-3 group focus:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-lg p-1 -ml-1">
+        <span class="flex items-center justify-center w-8 h-8 rounded-lg bg-surfaceElev border border-white/[0.08] group-hover:border-accent/50 transition-colors overflow-hidden">
+          <img src="assets/another-2d-platformer/a2dp_icon.png" alt="DejaVu Softworks logo" width="32" height="32" class="pixel-art w-full h-full object-cover" />
         </span>
-        <span>DejaVu Softworks</span>
+        <span class="font-display font-semibold text-base tracking-tight text-ink">
+          DejaVu <span class="text-slateMuted font-medium">Softworks</span>
+        </span>
       </a>
-      <div class="nav-links">
-        <a class="nav-link" href="./">Home</a>
-        <a class="nav-link" href="./#games">Games</a>
+
+      <div class="flex items-center gap-2 sm:gap-5">
+        <nav class="hidden sm:flex items-center gap-5 text-sm text-slateMuted" aria-label="Main navigation">
+          <a href="./#games" data-i18n="nav.games" class="hover:text-ink transition-colors">Games</a>
+          <a href="https://www.instagram.com/zeroretr0/" target="_blank" rel="noopener noreferrer" class="hover:text-ink transition-colors inline-flex items-center gap-1">
+            <span>Instagram</span><span class="font-mono text-xs text-slateMuted/80" aria-hidden="true">↗</span>
+          </a>
+        </nav>
+
+        <div class="inline-flex items-center p-0.5 rounded-lg bg-surface border border-white/[0.08] font-mono text-[11px]" role="group" aria-label="Language switcher">
+          <button id="lang-en" type="button" class="px-2.5 py-1 rounded-md font-medium transition-colors bg-white/[0.12] text-ink" aria-pressed="true">EN</button>
+          <button id="lang-es" type="button" class="px-2.5 py-1 rounded-md font-medium transition-colors text-slateMuted hover:text-ink" aria-pressed="false">ES</button>
+        </div>
+
+        <button id="mobile-menu-btn" type="button" class="sm:hidden p-2 rounded-lg border border-white/[0.08] bg-surface text-slateMuted hover:text-ink" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg id="menu-icon-open" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          <svg id="menu-icon-close" class="w-5 h-5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6l-12 12"/></svg>
+        </button>
       </div>
-    </nav>
+    </div>
+
+    <div id="mobile-drawer" class="hidden sm:hidden border-t border-white/[0.08] bg-obsidian/95 px-4 py-3 space-y-1">
+      <a href="./#games" data-i18n="nav.games" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm text-ink hover:bg-white/[0.05]">Games</a>
+      <a href="https://www.instagram.com/zeroretr0/" target="_blank" rel="noopener noreferrer" class="block px-3 py-2.5 rounded-lg text-sm text-slateMuted hover:text-ink hover:bg-white/[0.05]">Instagram ↗</a>
+    </div>
   </header>
 
-  <main class="policy-page">
-    <div class="breadcrumb">
-      <a href="./">Home</a>
-      <span>/</span>
-      <span>Privacy Policy</span>
-    </div>
+  <main class="flex-1 py-12 sm:py-16">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+      <!-- Breadcrumb -->
+      <nav aria-label="Breadcrumb" class="flex items-center gap-2 font-mono text-xs text-slateMuted">
+        <a href="./" data-i18n="crumb.home" class="hover:text-ink transition-colors">Home</a>
+        <span aria-hidden="true">/</span>
+        <span data-i18n="crumb.privacy" class="text-ink">Privacy Policy</span>
+      </nav>
 
-    <header class="policy-header">
-      <span class="badge badge-indigo">Legal & Data Privacy</span>
-      <h1>Privacy Policy</h1>
-      <div class="policy-updated">
-        <span>📅</span>
-        <span>Last updated: August 1, 2026</span>
+      <!-- Header -->
+      <header class="space-y-3 border-b border-white/[0.08] pb-8">
+        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-md bg-surface border border-white/[0.08]">
+          <span class="w-1.5 h-1.5 rounded-full bg-accent"></span>
+          <span data-i18n="privacy.kicker" class="font-mono text-[11px] tracking-wider uppercase text-slateMuted">LEGAL &amp; DATA PRIVACY</span>
+        </div>
+        <h1 data-i18n="privacy.title" class="font-display font-bold text-3xl sm:text-4xl tracking-tight text-ink">Privacy Policy</h1>
+        <p data-i18n="privacy.updated" class="font-mono text-xs text-slateMuted">Last updated: August 1, 2026</p>
+      </header>
+
+      <!-- Policy Sections -->
+      <div id="policy-sections" class="space-y-4">
+        <section class="surface-card rounded-2xl bg-surface p-6 sm:p-7 border-l-2 border-l-accent space-y-2.5">
+          <h2 class="font-display font-semibold text-lg text-ink">Applicability</h2>
+          <p class="text-sm sm:text-base text-slateMuted leading-relaxed">This Privacy Policy applies to games provided by <strong class="text-ink">DejaVu Softworks</strong>, including <em>Another 2D Platformer</em> and <em>Shield Defender</em>. These games are provided free of charge and may be supported by advertising.</p>
+        </section>
+
+        <section class="surface-card rounded-2xl bg-surface p-6 sm:p-7 space-y-2.5">
+          <h2 class="font-display font-semibold text-lg text-ink">Information &amp; Advertising</h2>
+          <p class="text-sm sm:text-base text-slateMuted leading-relaxed">Games that display advertising utilize <strong class="text-ink">Google Mobile Ads (AdMob)</strong>. Google and its advertising partners may collect and process device identifiers, IP addresses, app interaction data, and diagnostic data to deliver, measure, and improve ads, subject to applicable regional laws and partner policies.</p>
+          <p class="text-sm sm:text-base text-slateMuted leading-relaxed">Where required by applicable regulations (such as GDPR or CCPA), our games request your consent via Google's <strong class="text-ink">User Messaging Platform (UMP)</strong>. In supported games, players can adjust or revoke advertising consent preferences at any time via the in-app <strong class="text-ink">Privacy Choices</strong> menu.</p>
+        </section>
+
+        <section class="surface-card rounded-2xl bg-surface p-6 sm:p-7 space-y-2.5">
+          <h2 class="font-display font-semibold text-lg text-ink">Third-Party Services</h2>
+          <p class="text-sm sm:text-base text-slateMuted leading-relaxed">Our applications may interface with third-party service providers to enable core functionality, cloud saves, leaderboards, and advertisements. Their privacy practices are governed by their respective policies:</p>
+          <ul class="space-y-1.5 pt-1 text-sm text-slateMuted">
+            <li><a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" class="text-ink hover:text-accent transition-colors underline underline-offset-4 decoration-white/20">Google Privacy Policy &amp; Terms ↗</a></li>
+            <li><a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer" class="text-ink hover:text-accent transition-colors underline underline-offset-4 decoration-white/20">How Google uses information from sites or apps that use our services ↗</a></li>
+          </ul>
+        </section>
+
+        <section class="surface-card rounded-2xl bg-surface p-6 sm:p-7 space-y-2.5">
+          <h2 class="font-display font-semibold text-lg text-ink">Diagnostic &amp; Log Data</h2>
+          <p class="text-sm sm:text-base text-slateMuted leading-relaxed">In the event of an unexpected crash or software fault, third-party diagnostic libraries may collect anonymous technical telemetry (such as device model, OS version, application build number, timestamp of crash, and memory traces) strictly to identify and resolve bugs.</p>
+        </section>
+
+        <section class="surface-card rounded-2xl bg-surface p-6 sm:p-7 space-y-2.5">
+          <h2 class="font-display font-semibold text-lg text-ink">Children's Privacy</h2>
+          <p class="text-sm sm:text-base text-slateMuted leading-relaxed">DejaVu Softworks games are not directed to children under 13 years of age. We do not knowingly collect personally identifiable information from children under 13. If you believe that a child has provided us with personal information, please contact us immediately so we can take necessary actions.</p>
+        </section>
+
+        <section class="surface-card rounded-2xl bg-surface p-6 sm:p-7 space-y-2.5">
+          <h2 class="font-display font-semibold text-lg text-ink">Security</h2>
+          <p class="text-sm sm:text-base text-slateMuted leading-relaxed">We prioritize the security of any data processed through our titles by relying on industry-standard, commercially reasonable safeguards provided by our platform partners. However, no method of transmission over the internet or method of electronic storage is 100% secure.</p>
+        </section>
+
+        <section class="surface-card rounded-2xl bg-surface p-6 sm:p-7 space-y-2.5">
+          <h2 class="font-display font-semibold text-lg text-ink">Policy Updates</h2>
+          <p class="text-sm sm:text-base text-slateMuted leading-relaxed">We may periodically update this Privacy Policy to reflect modifications in our games or relevant privacy legislation. Any changes will become effective immediately upon being posted on this webpage.</p>
+        </section>
+
+        <section class="surface-card rounded-2xl bg-surface p-6 sm:p-7 space-y-2.5">
+          <h2 class="font-display font-semibold text-lg text-ink">Contact Us</h2>
+          <p class="text-sm sm:text-base text-slateMuted leading-relaxed">If you have any questions, feedback, or concerns regarding this Privacy Policy, reach out to DejaVu Softworks through the official developer contact information provided on our Google Play listings.</p>
+        </section>
       </div>
-    </header>
-
-    <div class="policy-card policy-highlight">
-      <h2>Applicability</h2>
-      <p>This Privacy Policy applies to mobile games provided by <strong>DejaVu Softworks</strong>, including <em>Another 2D Platformer</em> and <em>Shield Defender</em>. These games are provided free of charge and may be supported by advertising.</p>
-    </div>
-
-    <div class="policy-card">
-      <h2>Information & Advertising</h2>
-      <p>Games that display advertising utilize <strong>Google Mobile Ads (AdMob)</strong>. Google and its advertising partners may collect and process device identifiers, IP addresses, app interaction data, and diagnostic data to deliver, measure, and improve ads, subject to applicable regional laws and partner policies.</p>
-      <p>Where required by applicable regulations (such as GDPR or CCPA), our games request your consent via Google's <strong>User Messaging Platform (UMP)</strong>. In supported games, players can adjust or revoke advertising consent preferences at any time via the in-app <strong>Privacy Choices</strong> menu.</p>
-    </div>
-
-    <div class="policy-card">
-      <h2>Third-Party Services</h2>
-      <p>Our applications may interface with third-party service providers to enable core functionality, cloud saves, leaderboards, and advertisements. Their privacy practices are governed by their respective policies:</p>
-      <ul>
-        <li><a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy Policy & Terms ↗</a></li>
-        <li><a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer">How Google uses information from sites or apps that use our services ↗</a></li>
-      </ul>
-    </div>
-
-    <div class="policy-card">
-      <h2>Diagnostic & Log Data</h2>
-      <p>In the event of an unexpected crash or software fault, third-party diagnostic libraries may collect anonymous technical telemetry (such as device model, OS version, application build number, timestamp of crash, and memory traces) strictly to identify and resolve bugs.</p>
-    </div>
-
-    <div class="policy-card">
-      <h2>Children's Privacy</h2>
-      <p>DejaVu Softworks games are not directed to children under 13 years of age. We do not knowingly collect personally identifiable information from children under 13. If you believe that a child has provided us with personal information, please contact us immediately so we can take necessary actions.</p>
-    </div>
-
-    <div class="policy-card">
-      <h2>Security</h2>
-      <p>We prioritize the security of any data processed through our titles by relying on industry-standard, commercially reasonable safeguards provided by our platform partners. However, please remember that no method of transmission over the internet or method of electronic storage is 100% secure.</p>
-    </div>
-
-    <div class="policy-card">
-      <h2>Policy Updates</h2>
-      <p>We may periodically update this Privacy Policy to reflect modifications in our games or relevant privacy legislation. Any changes will become effective immediately upon being posted on this webpage.</p>
-    </div>
-
-    <div class="policy-card">
-      <h2>Contact Us</h2>
-      <p>If you have any questions, feedback, or concerns regarding this Privacy Policy, feel free to reach out to DejaVu Softworks through the official developer contact information provided on our Google Play app listings.</p>
     </div>
   </main>
 
-  <!-- Site Footer -->
-  <footer class="site-footer">
-    <div class="footer-inner">
-      <div class="footer-brand">
-        <h4>DejaVu Softworks</h4>
-        <p>Independent game studio creating nostalgic adventures and arcade challenges for mobile gamers.</p>
+  <!-- Footer -->
+  <footer class="border-t border-white/[0.08] bg-surface/50 py-8 mt-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      <div class="flex items-center gap-3">
+        <span class="flex items-center justify-center w-7 h-7 rounded-md bg-surfaceElev border border-white/[0.08] overflow-hidden">
+          <img src="assets/another-2d-platformer/a2dp_icon.png" alt="DejaVu Softworks logo" width="28" height="28" class="pixel-art w-full h-full object-cover" />
+        </span>
+        <span class="font-mono text-xs text-slateMuted">© 2026 DejaVu Softworks</span>
       </div>
 
-      <div class="footer-col">
-        <h5>Quick Links</h5>
-        <ul class="footer-links">
-          <li><a href="./">Home</a></li>
-          <li><a href="./#games">All Games</a></li>
-          <li><a href="https://play.google.com/store/apps/dev?id=7077269128557918003" target="_blank" rel="noopener noreferrer">Google Play ↗</a></li>
-        </ul>
+      <div class="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-slateMuted">
+        <a href="games/another-2d-platformer/" class="hover:text-ink transition-colors">Another 2D Platformer</a>
+        <a href="games/shield-defender/" class="hover:text-ink transition-colors">Shield Defender</a>
+        <a href="https://play.google.com/store/apps/dev?id=7077269128557918003" target="_blank" rel="noopener noreferrer" class="hover:text-ink transition-colors">Google Play ↗</a>
       </div>
-
-      <div class="footer-col">
-        <h5>Social & Info</h5>
-        <ul class="footer-links">
-          <li><a href="https://www.instagram.com/zeroretr0/" target="_blank" rel="noopener noreferrer">Instagram ↗</a></li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="footer-bottom">
-      <p>&copy; 2026 DejaVu Softworks. All rights reserved.</p>
-      <p><a href="./">← Return to Homepage</a></p>
     </div>
   </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const I18N = {
+        en: {
+          'nav.games': 'Games',
+          'nav.privacy': 'Privacy',
+          'crumb.home': 'Home',
+          'crumb.privacy': 'Privacy Policy',
+          'privacy.kicker': 'LEGAL & DATA PRIVACY',
+          'privacy.title': 'Privacy Policy',
+          'privacy.updated': 'Last updated: August 1, 2026',
+          'footer.privacy': 'Privacy Policy'
+        },
+        es: {
+          'nav.games': 'Juegos',
+          'nav.privacy': 'Privacidad',
+          'crumb.home': 'Inicio',
+          'crumb.privacy': 'Política de privacidad',
+          'privacy.kicker': 'AVISO LEGAL Y PRIVACIDAD',
+          'privacy.title': 'Política de privacidad',
+          'privacy.updated': 'Última actualización: 1 de agosto de 2026',
+          'footer.privacy': 'Política de privacidad'
+        }
+      };
+
+      const SECTIONS_ES = [
+        {
+          highlight: true,
+          title: 'Aplicabilidad',
+          body: '<p>Esta Política de privacidad se aplica a los juegos publicados por <strong class="text-ink">DejaVu Softworks</strong>, incluidos <em>Another 2D Platformer</em> y <em>Shield Defender</em>. Estos juegos se ofrecen de forma gratuita y pueden incluir publicidad.</p>'
+        },
+        {
+          title: 'Información y publicidad',
+          body: '<p>Los juegos que muestran anuncios utilizan <strong class="text-ink">Google Mobile Ads (AdMob)</strong>. Google y sus socios publicitarios pueden recopilar y procesar identificadores del dispositivo, direcciones IP, datos de interacción y datos de diagnóstico para mostrar, medir y mejorar los anuncios conforme a la legislación aplicable.</p><p>Cuando la normativa aplicable lo exige (como RGPD o CCPA), nuestros juegos solicitan tu consentimiento mediante <strong class="text-ink">User Messaging Platform (UMP)</strong> de Google. En los títulos compatibles, puedes modificar o revocar tus preferencias en cualquier momento desde el menú <strong class="text-ink">Privacy Choices</strong>.</p>'
+        },
+        {
+          title: 'Servicios de terceros',
+          body: '<p>Nuestras aplicaciones pueden integrarse con proveedores externos para funciones principales, guardado en la nube, tablas de clasificación y anuncios. Sus prácticas se rigen por sus respectivas políticas:</p><ul class="space-y-1.5 pt-1 text-sm text-slateMuted"><li><a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" class="text-ink hover:text-accent transition-colors underline underline-offset-4 decoration-white/20">Política de privacidad y términos de Google ↗</a></li><li><a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer" class="text-ink hover:text-accent transition-colors underline underline-offset-4 decoration-white/20">Cómo utiliza Google la información de sitios o apps que usan sus servicios ↗</a></li></ul>'
+        },
+        {
+          title: 'Datos de diagnóstico y registros',
+          body: '<p>Ante un cierre inesperado o fallo de software, las librerías de diagnóstico de terceros pueden recopilar telemetría técnica anónima (modelo de dispositivo, versión del sistema, número de compilación, marca temporal y trazas de error) exclusivamente para detectar y corregir fallos.</p>'
+        },
+        {
+          title: 'Privacidad infantil',
+          body: '<p>Los juegos de DejaVu Softworks no están dirigidos a menores de 13 años. No recopilamos intencionadamente información personal identificable de menores de 13 años. Si crees que un menor nos ha proporcionado datos personales, contáctanos de inmediato para tomar las medidas necesarias.</p>'
+        },
+        {
+          title: 'Seguridad',
+          body: '<p>Priorizamos la seguridad de los datos procesados en nuestros títulos apoyándonos en medidas estándar proporcionadas por nuestros socios de plataforma. No obstante, ningún método de transmisión por internet o almacenamiento electrónico es 100 % seguro.</p>'
+        },
+        {
+          title: 'Actualizaciones de esta política',
+          body: '<p>Podemos actualizar esta Política de privacidad periódicamente para reflejar cambios en nuestros juegos o en la legislación vigente. Cualquier modificación entrará en vigor en el momento de su publicación en esta página.</p>'
+        },
+        {
+          title: 'Contacto',
+          body: '<p>Si tienes preguntas, comentarios o dudas sobre esta Política de privacidad, puedes contactar con DejaVu Softworks a través de la información de contacto oficial indicada en nuestras fichas de Google Play.</p>'
+        }
+      ];
+
+      const policySectionsEl = document.getElementById('policy-sections');
+      const originalEnHtml = policySectionsEl.innerHTML;
+
+      const langEnBtn = document.getElementById('lang-en');
+      const langEsBtn = document.getElementById('lang-es');
+
+      function applyLanguage(lang) {
+        document.documentElement.lang = lang;
+        const isEn = lang === 'en';
+        langEnBtn.setAttribute('aria-pressed', String(isEn));
+        langEsBtn.setAttribute('aria-pressed', String(!isEn));
+        langEnBtn.className = `px-2.5 py-1 rounded-md font-medium transition-colors ${isEn ? 'bg-white/[0.12] text-ink' : 'text-slateMuted hover:text-ink'}`;
+        langEsBtn.className = `px-2.5 py-1 rounded-md font-medium transition-colors ${!isEn ? 'bg-white/[0.12] text-ink' : 'text-slateMuted hover:text-ink'}`;
+
+        document.querySelectorAll('[data-i18n]').forEach((el) => {
+          const key = el.getAttribute('data-i18n');
+          if (I18N[lang][key] !== undefined) {
+            el.textContent = I18N[lang][key];
+          }
+        });
+
+        if (isEn) {
+          policySectionsEl.innerHTML = originalEnHtml;
+        } else {
+          policySectionsEl.innerHTML = SECTIONS_ES.map((sec) => `
+            <section class="surface-card rounded-2xl bg-surface p-6 sm:p-7 ${sec.highlight ? 'border-l-2 border-l-accent' : ''} space-y-2.5 text-sm sm:text-base text-slateMuted leading-relaxed">
+              <h2 class="font-display font-semibold text-lg text-ink">${sec.title}</h2>
+              ${sec.body}
+            </section>
+          `).join('');
+        }
+      }
+
+      langEnBtn.addEventListener('click', () => applyLanguage('en'));
+      langEsBtn.addEventListener('click', () => applyLanguage('es'));
+
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileDrawer = document.getElementById('mobile-drawer');
+      const menuIconOpen = document.getElementById('menu-icon-open');
+      const menuIconClose = document.getElementById('menu-icon-close');
+
+      function toggleMobileMenu(forceClose) {
+        const shouldOpen = forceClose ? false : mobileDrawer.classList.contains('hidden');
+        mobileDrawer.classList.toggle('hidden', !shouldOpen);
+        menuIconOpen.classList.toggle('hidden', shouldOpen);
+        menuIconClose.classList.toggle('hidden', !shouldOpen);
+        mobileMenuBtn.setAttribute('aria-expanded', String(shouldOpen));
+      }
+
+      mobileMenuBtn.addEventListener('click', () => toggleMobileMenu(false));
+      document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+        link.addEventListener('click', () => toggleMobileMenu(true));
+      });
+    })();
+  </script>
 </body>
 </html>

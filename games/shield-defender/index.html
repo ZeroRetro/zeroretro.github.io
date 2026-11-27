@@ -1,171 +1,356 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Shield Defender is a fast-paced arcade reflex game by DejaVu Softworks. Defend yourself against four relentless enemies and compete for record scores on Android.">
-  <meta name="theme-color" content="#080c14">
-  <meta property="og:title" content="Shield Defender | DejaVu Softworks">
-  <meta property="og:description" content="An intense arcade reflex game. Defend against four enemies, chase higher scores, and master your reaction speed.">
-  <meta property="og:image" content="../../assets/shield-defender/sd_title.png">
-  <meta property="og:type" content="game">
-  <title>Shield Defender | DejaVu Softworks</title>
-  <link rel="icon" href="../../assets/shield-defender/sd_icon.png">
-  <link rel="stylesheet" href="../../styles.css?v=2026">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shield Defender — DejaVu Softworks</title>
+  <meta name="description" content="Shield Defender is a top-down reflex arcade game by DejaVu Softworks. Block projectiles from four directions and chase high scores." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://zeroretro.github.io/games/shield-defender/" />
+  <meta property="og:site_name" content="DejaVu Softworks" />
+  <meta property="og:url" content="https://zeroretro.github.io/games/shield-defender/" />
+  <meta property="og:title" content="Shield Defender — DejaVu Softworks" />
+  <meta property="og:description" content="Top-down reflex arcade game. Block incoming projectiles from four surrounding enemies and survive escalating waves." />
+  <meta property="og:image" content="https://zeroretro.github.io/assets/shield-defender/sd_title.png" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Shield Defender — DejaVu Softworks" />
+  <meta name="twitter:description" content="Top-down reflex arcade game. Block incoming projectiles from four surrounding enemies and survive escalating waves." />
+  <meta name="twitter:image" content="https://zeroretro.github.io/assets/shield-defender/sd_title.png" />
+  <meta name="theme-color" content="#0B0C10" />
+  <link rel="icon" href="../../assets/shield-defender/sd_icon.png" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "VideoGame",
+    "name": "Shield Defender",
+    "description": "Top-down reflex arcade game. Block projectiles fired from four surrounding enemies, survive faster rounds, and chase high scores.",
+    "genre": "Arcade",
+    "url": "https://zeroretro.github.io/games/shield-defender/",
+    "image": "https://zeroretro.github.io/assets/shield-defender/sd_title.png",
+    "author": {
+      "@type": "Organization",
+      "name": "DejaVu Softworks",
+      "url": "https://zeroretro.github.io/"
+    },
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD",
+      "url": "https://play.google.com/store/apps/details?id=com.DejaVuSoftworks.ShieldDefender"
+    }
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#0B0C10',
+            surface: '#13151B',
+            surfaceElev: '#181B23',
+            ink: '#F3F4F6',
+            slateMuted: '#949BA8',
+            accent: '#FF6B35',
+            accentHover: '#FF8050',
+          },
+          fontFamily: {
+            display: ['"Space Grotesk"', 'system-ui', 'sans-serif'],
+            sans: ['"Inter"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="stylesheet" href="../../styles.css?v=2026" />
   <script src="../../scripts.js?v=2026" defer></script>
 </head>
-<body>
-  <!-- Header / Nav -->
-  <header class="site-header">
-    <nav class="nav" aria-label="Primary navigation">
-      <a class="brand" href="../../" aria-label="Back to DejaVu Softworks Homepage">
-        <span class="brand-icon">
-          <img src="../../assets/another-2d-platformer/a2dp_icon.png" alt="DejaVu Softworks logo" width="36" height="36">
-        </span>
-        <span>DejaVu Softworks</span>
-      </a>
-      <div class="nav-links">
-        <a class="nav-link" href="../../#games">All Games</a>
-        <a class="nav-link" href="../../privacy.html">Privacy</a>
-      </div>
-    </nav>
-  </header>
+<body class="min-h-screen flex flex-col bg-obsidian text-ink font-sans antialiased selection:bg-accent/30 selection:text-ink overflow-x-hidden">
 
-  <!-- Game Hero -->
-  <section class="game-hero">
-    <div class="game-hero-inner">
-      <div class="game-icon-card">
-        <img src="../../assets/shield-defender/sd_icon.png" alt="Shield Defender app icon" width="140" height="140">
-      </div>
-      <div class="game-hero-details">
-        <div class="breadcrumb">
-          <a href="../../">Home</a>
-          <span>/</span>
-          <a href="../../#games">Games</a>
-          <span>/</span>
-          <span>Shield Defender</span>
-        </div>
-        <img class="game-hero-title-art" src="../../assets/shield-defender/sd_title.png" alt="Shield Defender title">
-        <div class="card-tags">
-          <span class="badge badge-cyan">Arcade Reflex</span>
-          <span class="badge badge-amber">Score Attack</span>
-          <span class="badge badge-indigo">Free on Google Play</span>
-        </div>
-        <div class="button-group">
-          <a class="button button-primary" href="https://play.google.com/store/apps/details?id=com.DejaVuSoftworks.ShieldDefender" target="_blank" rel="noopener noreferrer">
-            <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.609 1.814L13.792 12 3.61 22.186a1.954 1.954 0 0 1-.22-.919V2.733c0-.342.08-.66.219-.919zm11.238 11.241l2.368 2.367-11.77 6.643 9.402-9.01zm0-2.11L5.445 1.935l11.77 6.643-2.368 2.367zm1.488 1.055l3.87 2.184c.789.445.789 1.17 0 1.615l-3.87 2.184-2.5-2.492 2.5-2.491z"/></svg>
-            <span>Get it on Google Play</span>
+  <div class="fixed inset-0 pointer-events-none bg-editorial-grid opacity-80 -z-20"></div>
+  <div class="fixed inset-0 pointer-events-none hero-ambient -z-10"></div>
+
+  <!-- Navbar -->
+  <header class="sticky top-0 z-40 glass-nav border-b border-white/[0.08]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="../../" class="flex items-center gap-3 group focus:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-lg p-1 -ml-1">
+        <span class="flex items-center justify-center w-8 h-8 rounded-lg bg-surfaceElev border border-white/[0.08] group-hover:border-accent/50 transition-colors overflow-hidden">
+          <img src="../../assets/another-2d-platformer/a2dp_icon.png" alt="DejaVu Softworks logo" width="32" height="32" class="pixel-art w-full h-full object-cover" />
+        </span>
+        <span class="font-display font-semibold text-base tracking-tight text-ink">
+          DejaVu <span class="text-slateMuted font-medium">Softworks</span>
+        </span>
+      </a>
+
+      <div class="flex items-center gap-2 sm:gap-5">
+        <nav class="hidden sm:flex items-center gap-5 text-sm text-slateMuted" aria-label="Main navigation">
+          <a href="../../#games" data-i18n="nav.games" class="hover:text-ink transition-colors">Games</a>
+          <a href="https://www.instagram.com/zeroretr0/" target="_blank" rel="noopener noreferrer" class="hover:text-ink transition-colors inline-flex items-center gap-1">
+            <span>Instagram</span><span class="font-mono text-xs text-slateMuted/80" aria-hidden="true">↗</span>
           </a>
-          <a class="button button-secondary" href="#screenshots">
-            <span>View Screenshots</span>
-          </a>
+        </nav>
+
+        <div class="inline-flex items-center p-0.5 rounded-lg bg-surface border border-white/[0.08] font-mono text-[11px]" role="group" aria-label="Language switcher">
+          <button id="lang-en" type="button" class="px-2.5 py-1 rounded-md font-medium transition-colors bg-white/[0.12] text-ink" aria-pressed="true">EN</button>
+          <button id="lang-es" type="button" class="px-2.5 py-1 rounded-md font-medium transition-colors text-slateMuted hover:text-ink" aria-pressed="false">ES</button>
         </div>
+
+        <button id="mobile-menu-btn" type="button" class="sm:hidden p-2 rounded-lg border border-white/[0.08] bg-surface text-slateMuted hover:text-ink" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg id="menu-icon-open" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          <svg id="menu-icon-close" class="w-5 h-5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6l-12 12"/></svg>
+        </button>
       </div>
     </div>
-  </section>
 
-  <main>
-    <!-- Game Overview & Highlights -->
-    <section class="section" aria-labelledby="about-game-title">
-      <div class="section-header text-center">
-        <h2 id="about-game-title">Defend. React. Improve.</h2>
-        <p>Shield Defender is a pulse-pounding arcade experience built around quick reflexes and pure split-second decisions. Defend yourself against four relentless enemies attacking around your perimeter.</p>
+    <div id="mobile-drawer" class="hidden sm:hidden border-t border-white/[0.08] bg-obsidian/95 px-4 py-3 space-y-1">
+      <a href="../../#games" data-i18n="nav.games" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm text-ink hover:bg-white/[0.05]">Games</a>
+      <a href="https://www.instagram.com/zeroretr0/" target="_blank" rel="noopener noreferrer" class="block px-3 py-2.5 rounded-lg text-sm text-slateMuted hover:text-ink hover:bg-white/[0.05]">Instagram ↗</a>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <!-- Game Hero -->
+    <section class="pt-10 pb-14 sm:pt-14 sm:pb-16">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+        <!-- Breadcrumb -->
+        <nav aria-label="Breadcrumb" class="flex items-center gap-2 font-mono text-xs text-slateMuted">
+          <a href="../../" data-i18n="crumb.home" class="hover:text-ink transition-colors">Home</a>
+          <span aria-hidden="true">/</span>
+          <a href="../../#games" data-i18n="crumb.games" class="hover:text-ink transition-colors">Games</a>
+          <span aria-hidden="true">/</span>
+          <span class="text-ink">Shield Defender</span>
+        </nav>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          <div class="lg:col-span-6 space-y-6">
+            <div class="flex items-center gap-4">
+              <img src="../../assets/shield-defender/sd_icon.png" alt="Shield Defender icon" width="64" height="64" class="pixel-art w-16 h-16 rounded-2xl border border-white/[0.1] bg-surface shrink-0 object-cover" />
+              <div class="space-y-1">
+                <div data-i18n="game.tags" class="font-mono text-[11px] uppercase tracking-wider text-accent">REFLEX ARCADE · SCORE ATTACK</div>
+                <h1 class="font-display font-bold text-3xl sm:text-4xl tracking-tight text-ink">Shield Defender</h1>
+              </div>
+            </div>
+
+            <p data-i18n="game.summary" class="text-base sm:text-lg text-slateMuted leading-relaxed">
+              Top-down reflex arcade game. Block projectiles fired from four surrounding enemies, survive faster rounds, and chase high scores.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-3 pt-1">
+              <a href="https://play.google.com/store/apps/details?id=com.DejaVuSoftworks.ShieldDefender" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-accent hover:bg-accentHover text-obsidian font-display font-semibold text-sm transition-colors">
+                <span data-i18n="game.ctaPlay">Get on Google Play</span>
+                <span class="font-mono text-xs" aria-hidden="true">↗</span>
+              </a>
+              <a href="#screenshots" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-surface hover:bg-surfaceElev border border-white/[0.08] font-mono text-xs uppercase tracking-wider text-ink transition-colors">
+                <span data-i18n="game.ctaShots">View Screenshots</span>
+                <span aria-hidden="true">↓</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6">
+            <div class="hero-preview-frame rounded-2xl bg-surface border border-white/[0.08] overflow-hidden shadow-[0_28px_70px_-24px_rgba(0,0,0,0.9)]">
+              <div class="aspect-[2/1] bg-[#08090D] overflow-hidden">
+                <img src="../../assets/shield-defender/sd_title.png" alt="Shield Defender title artwork" class="pixel-art artwork-zoom w-full h-full object-cover block" />
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
+    </section>
 
-      <div class="features-grid">
-        <div class="feature-card">
-          <div class="feature-icon" aria-hidden="true">🛡️</div>
-          <h3>Multi-Directional Defense</h3>
-          <p>Enemies surround you on all four sides. Rotate and deploy your shield dynamically to deflect barrage after barrage.</p>
+    <!-- Mechanics & Specs -->
+    <section class="py-14 border-t border-white/[0.08]">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+        <div>
+          <div data-i18n="overview.kicker" class="font-mono text-[11px] uppercase tracking-widest text-accent mb-2">MECHANICS</div>
+          <h2 data-i18n="overview.heading" class="font-display font-bold text-2xl sm:text-3xl tracking-tight text-ink">Core Structure</h2>
         </div>
 
-        <div class="feature-card">
-          <div class="feature-icon" aria-hidden="true">⚡</div>
-          <h3>Reflex-Testing Intensity</h3>
-          <p>Projectiles speed up and attack rhythms escalate. Every second of survival demands tighter precision and faster response.</p>
-        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="surface-card rounded-2xl bg-surface p-5 space-y-2">
+            <div class="font-mono text-[11px] uppercase tracking-wider text-accent">01</div>
+            <h3 data-i18n="f1.title" class="font-display font-semibold text-base text-ink">4-Way Defense</h3>
+            <p data-i18n="f1.desc" class="text-sm text-slateMuted leading-relaxed">Four surrounding enemies fire toward the center; orient the shield instantly to block each shot.</p>
+          </div>
 
-        <div class="feature-card">
-          <div class="feature-icon" aria-hidden="true">🏆</div>
-          <h3>Score Chasing & Records</h3>
-          <p>Track your personal best and push your boundaries. Strive for higher multipliers and achieve unmatched high-score glory.</p>
-        </div>
+          <div class="surface-card rounded-2xl bg-surface p-5 space-y-2">
+            <div class="font-mono text-[11px] uppercase tracking-wider text-accent">02</div>
+            <h3 data-i18n="f2.title" class="font-display font-semibold text-base text-ink">Escalating Pace</h3>
+            <p data-i18n="f2.desc" class="text-sm text-slateMuted leading-relaxed">Projectile speed and wave frequency increase continuously as the run progresses.</p>
+          </div>
 
-        <div class="feature-card">
-          <div class="feature-icon" aria-hidden="true">🔁</div>
-          <h3>Instant Restarts</h3>
-          <p>Zero delay between rounds. Made a mistake? Press restart and jump straight back into the action within a split second.</p>
+          <div class="surface-card rounded-2xl bg-surface p-5 space-y-2">
+            <div class="font-mono text-[11px] uppercase tracking-wider text-accent">03</div>
+            <h3 data-i18n="f3.title" class="font-display font-semibold text-base text-ink">Score Attack</h3>
+            <p data-i18n="f3.desc" class="text-sm text-slateMuted leading-relaxed">Track personal bests and push survival streaks in short, focused runs.</p>
+          </div>
+
+          <div class="surface-card rounded-2xl bg-surface p-5 space-y-2">
+            <div class="font-mono text-[11px] uppercase tracking-wider text-accent">04</div>
+            <h3 data-i18n="f4.title" class="font-display font-semibold text-base text-ink">Instant Restarts</h3>
+            <p data-i18n="f4.desc" class="text-sm text-slateMuted leading-relaxed">Zero downtime between attempts so you can jump straight back into the next run.</p>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- Screenshot Gallery -->
-    <section class="section" id="screenshots" aria-labelledby="screenshots-title">
-      <div class="section-header text-center">
-        <h2 id="screenshots-title">Screenshots & Gameplay</h2>
-        <p>Click any screenshot to view full size in high resolution.</p>
-      </div>
+    <section id="screenshots" class="py-14 pb-20 border-t border-white/[0.08]">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+        <div class="flex items-end justify-between gap-4">
+          <div>
+            <div data-i18n="shots.kicker" class="font-mono text-[11px] uppercase tracking-widest text-accent mb-2">GALLERY</div>
+            <h2 data-i18n="shots.heading" class="font-display font-bold text-2xl sm:text-3xl tracking-tight text-ink">Screenshots</h2>
+          </div>
+          <span data-i18n="shots.hint" class="hidden sm:inline-block font-mono text-xs text-slateMuted">Click any image to enlarge</span>
+        </div>
 
-      <div class="gallery portrait-gallery">
-        <div class="gallery-item">
-          <img src="../../assets/shield-defender/sd_1.png" alt="Shield Defender gameplay screenshot 1" loading="lazy">
-          <span class="zoom-indicator" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
-          </span>
-        </div>
-        <div class="gallery-item">
-          <img src="../../assets/shield-defender/sd_2.png" alt="Shield Defender gameplay screenshot 2" loading="lazy">
-          <span class="zoom-indicator" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
-          </span>
-        </div>
-        <div class="gallery-item">
-          <img src="../../assets/shield-defender/sd_3.png" alt="Shield Defender gameplay screenshot 3" loading="lazy">
-          <span class="zoom-indicator" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
-          </span>
-        </div>
-        <div class="gallery-item">
-          <img src="../../assets/shield-defender/sd_4.png" alt="Shield Defender gameplay screenshot 4" loading="lazy">
-          <span class="zoom-indicator" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
-          </span>
+        <div class="gallery grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="gallery-item aspect-[9/16]">
+            <img src="../../assets/shield-defender/sd_1.png" alt="Shield Defender screenshot 1" loading="lazy" class="pixel-art artwork-zoom w-full h-full object-cover block" />
+            <span class="zoom-indicator" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg></span>
+          </div>
+          <div class="gallery-item aspect-[9/16]">
+            <img src="../../assets/shield-defender/sd_2.png" alt="Shield Defender screenshot 2" loading="lazy" class="pixel-art artwork-zoom w-full h-full object-cover block" />
+            <span class="zoom-indicator" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg></span>
+          </div>
+          <div class="gallery-item aspect-[9/16]">
+            <img src="../../assets/shield-defender/sd_3.png" alt="Shield Defender screenshot 3" loading="lazy" class="pixel-art artwork-zoom w-full h-full object-cover block" />
+            <span class="zoom-indicator" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg></span>
+          </div>
+          <div class="gallery-item aspect-[9/16]">
+            <img src="../../assets/shield-defender/sd_4.png" alt="Shield Defender screenshot 4" loading="lazy" class="pixel-art artwork-zoom w-full h-full object-cover block" />
+            <span class="zoom-indicator" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg></span>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- Site Footer -->
-  <footer class="site-footer">
-    <div class="footer-inner">
-      <div class="footer-brand">
-        <h4>DejaVu Softworks</h4>
-        <p>Independent game studio creating nostalgic adventures and arcade challenges for mobile gamers.</p>
+  <!-- Footer -->
+  <footer class="border-t border-white/[0.08] bg-surface/50 py-8">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      <div class="flex items-center gap-3">
+        <span class="flex items-center justify-center w-7 h-7 rounded-md bg-surfaceElev border border-white/[0.08] overflow-hidden">
+          <img src="../../assets/another-2d-platformer/a2dp_icon.png" alt="DejaVu Softworks logo" width="28" height="28" class="pixel-art w-full h-full object-cover" />
+        </span>
+        <span class="font-mono text-xs text-slateMuted">© 2026 DejaVu Softworks</span>
       </div>
 
-      <div class="footer-col">
-        <h5>Explore</h5>
-        <ul class="footer-links">
-          <li><a href="../../">Home</a></li>
-          <li><a href="../../#games">All Games</a></li>
-          <li><a href="../another-2d-platformer/">Another 2D Platformer</a></li>
-        </ul>
+      <div class="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-slateMuted">
+        <a href="../another-2d-platformer/" class="hover:text-ink transition-colors">Another 2D Platformer</a>
+        <a href="https://play.google.com/store/apps/dev?id=7077269128557918003" target="_blank" rel="noopener noreferrer" class="hover:text-ink transition-colors">Google Play ↗</a>
+        <a href="../../privacy.html" data-i18n="footer.privacy" class="hover:text-accent transition-colors underline underline-offset-4 decoration-white/20 hover:decoration-accent">Privacy Policy</a>
       </div>
-
-      <div class="footer-col">
-        <h5>Legal & Links</h5>
-        <ul class="footer-links">
-          <li><a href="../../privacy.html">Privacy Policy</a></li>
-          <li><a href="https://play.google.com/store/apps/dev?id=7077269128557918003" target="_blank" rel="noopener noreferrer">Google Play ↗</a></li>
-          <li><a href="https://www.instagram.com/zeroretr0/" target="_blank" rel="noopener noreferrer">Instagram ↗</a></li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="footer-bottom">
-      <p>&copy; 2026 DejaVu Softworks. All rights reserved.</p>
-      <p><a href="../../">← Return to Homepage</a></p>
     </div>
   </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const I18N = {
+        en: {
+          'nav.games': 'Games',
+          'nav.privacy': 'Privacy',
+          'crumb.home': 'Home',
+          'crumb.games': 'Games',
+          'game.tags': 'REFLEX ARCADE · SCORE ATTACK',
+          'game.summary': 'Top-down reflex arcade game. Block projectiles fired from four surrounding enemies, survive faster rounds, and chase high scores.',
+          'game.ctaPlay': 'Get on Google Play',
+          'game.ctaShots': 'View Screenshots',
+          'overview.kicker': 'MECHANICS',
+          'overview.heading': 'Core Structure',
+          'f1.title': '4-Way Defense',
+          'f1.desc': 'Four surrounding enemies fire toward the center; orient the shield instantly to block each shot.',
+          'f2.title': 'Escalating Pace',
+          'f2.desc': 'Projectile speed and wave frequency increase continuously as the run progresses.',
+          'f3.title': 'Score Attack',
+          'f3.desc': 'Track personal bests and push survival streaks in short, focused runs.',
+          'f4.title': 'Instant Restarts',
+          'f4.desc': 'Zero downtime between attempts so you can jump straight back into the next run.',
+          'shots.kicker': 'GALLERY',
+          'shots.heading': 'Screenshots',
+          'shots.hint': 'Click any image to enlarge',
+          'footer.home': 'Home',
+          'footer.privacy': 'Privacy Policy'
+        },
+        es: {
+          'nav.games': 'Juegos',
+          'nav.privacy': 'Privacidad',
+          'crumb.home': 'Inicio',
+          'crumb.games': 'Juegos',
+          'game.tags': 'ARCADE REFLEJOS · SCORE ATTACK',
+          'game.summary': 'Arcade de reflejos en vista cenital. Bloquea proyectiles disparados desde cuatro direcciones, aguanta rondas más rápidas y supera tu récord.',
+          'game.ctaPlay': 'Ver en Google Play',
+          'game.ctaShots': 'Ver capturas',
+          'overview.kicker': 'MECÁNICAS',
+          'overview.heading': 'Estructura principal',
+          'f1.title': 'Defensa en 4 direcciones',
+          'f1.desc': 'Cuatro enemigos en el perímetro disparan hacia el centro; orienta el escudo al instante para bloquear cada disparo.',
+          'f2.title': 'Ritmo creciente',
+          'f2.desc': 'La velocidad y la frecuencia de los proyectiles aumentan de forma continua durante la partida.',
+          'f3.title': 'Score Attack',
+          'f3.desc': 'Registra tu mejor marca y alarga cada racha en partidas cortas y directas.',
+          'f4.title': 'Reinicio inmediato',
+          'f4.desc': 'Sin esperas entre intentos para volver a empezar al instante.',
+          'shots.kicker': 'GALERÍA',
+          'shots.heading': 'Capturas',
+          'shots.hint': 'Haz clic en cualquier imagen para ampliar',
+          'footer.home': 'Inicio',
+          'footer.privacy': 'Política de privacidad'
+        }
+      };
+
+      const langEnBtn = document.getElementById('lang-en');
+      const langEsBtn = document.getElementById('lang-es');
+
+      function applyLanguage(lang) {
+        document.documentElement.lang = lang;
+        const isEn = lang === 'en';
+        langEnBtn.setAttribute('aria-pressed', String(isEn));
+        langEsBtn.setAttribute('aria-pressed', String(!isEn));
+        langEnBtn.className = `px-2.5 py-1 rounded-md font-medium transition-colors ${isEn ? 'bg-white/[0.12] text-ink' : 'text-slateMuted hover:text-ink'}`;
+        langEsBtn.className = `px-2.5 py-1 rounded-md font-medium transition-colors ${!isEn ? 'bg-white/[0.12] text-ink' : 'text-slateMuted hover:text-ink'}`;
+
+        document.querySelectorAll('[data-i18n]').forEach((el) => {
+          const key = el.getAttribute('data-i18n');
+          if (I18N[lang][key] !== undefined) {
+            el.textContent = I18N[lang][key];
+          }
+        });
+      }
+
+      langEnBtn.addEventListener('click', () => applyLanguage('en'));
+      langEsBtn.addEventListener('click', () => applyLanguage('es'));
+
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileDrawer = document.getElementById('mobile-drawer');
+      const menuIconOpen = document.getElementById('menu-icon-open');
+      const menuIconClose = document.getElementById('menu-icon-close');
+
+      function toggleMobileMenu(forceClose) {
+        const shouldOpen = forceClose ? false : mobileDrawer.classList.contains('hidden');
+        mobileDrawer.classList.toggle('hidden', !shouldOpen);
+        menuIconOpen.classList.toggle('hidden', shouldOpen);
+        menuIconClose.classList.toggle('hidden', !shouldOpen);
+        mobileMenuBtn.setAttribute('aria-expanded', String(shouldOpen));
+      }
+
+      mobileMenuBtn.addEventListener('click', () => toggleMobileMenu(false));
+      document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+        link.addEventListener('click', () => toggleMobileMenu(true));
+      });
+    })();
+  </script>
 </body>
 </html>
