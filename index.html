@@ -192,10 +192,8 @@
         <span class="font-mono text-xs text-slateMuted">© 2026 DejaVu Softworks</span>
       </div>
 
-      <!-- Right: Game Quick Links, Developer Page & Privacy Policy -->
+      <!-- Right: Developer Platforms & Privacy Policy -->
       <div class="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-slateMuted">
-        <button type="button" data-open-game="platformer" class="hover:text-ink transition-colors">Another 2D Platformer</button>
-        <button type="button" data-open-game="shield" class="hover:text-ink transition-colors">Shield Defender</button>
         <a href="https://play.google.com/store/apps/dev?id=7077269128557918003" target="_blank" rel="noopener noreferrer" class="hover:text-ink transition-colors">Google Play ↗</a>
         <a href="https://zeroretro.itch.io/" target="_blank" rel="noopener noreferrer" class="hover:text-ink transition-colors">itch.io ↗</a>
         <a href="privacy.html" data-i18n="footer.privacy" class="hover:text-accent transition-colors underline underline-offset-4 decoration-white/20 hover:decoration-accent">Privacy Policy</a>
@@ -615,10 +613,6 @@
       modalDismissBtn.addEventListener('click', closeGameModal);
       gameModal.addEventListener('click', (e) => {
         if (e.target === gameModal) closeGameModal();
-      });
-
-      document.querySelectorAll('[data-open-game]').forEach((btn) => {
-        btn.addEventListener('click', () => openGameModal(btn.dataset.openGame, btn));
       });
 
       document.addEventListener('keydown', (e) => {
