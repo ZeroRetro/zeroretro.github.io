@@ -10,12 +10,12 @@
   <meta property="og:site_name" content="DejaVu Softworks" />
   <meta property="og:url" content="https://zeroretro.github.io/games/shield-defender/" />
   <meta property="og:title" content="Shield Defender — DejaVu Softworks" />
-  <meta property="og:description" content="Top-down reflex arcade game. Block incoming projectiles from four surrounding enemies and survive escalating waves." />
+  <meta property="og:description" content="Four-direction reflex arcade with Just Guard parries, double bursts, feints and golden projectiles." />
   <meta property="og:image" content="https://zeroretro.github.io/assets/shield-defender/sd_title.png" />
   <meta property="og:type" content="website" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Shield Defender — DejaVu Softworks" />
-  <meta name="twitter:description" content="Top-down reflex arcade game. Block incoming projectiles from four surrounding enemies and survive escalating waves." />
+  <meta name="twitter:description" content="Four-direction reflex arcade with Just Guard parries, double bursts, feints and golden projectiles." />
   <meta name="twitter:image" content="https://zeroretro.github.io/assets/shield-defender/sd_title.png" />
   <meta name="theme-color" content="#0B0C10" />
   <link rel="icon" href="../../assets/shield-defender/sd_icon.png" />
@@ -25,7 +25,7 @@
     "@context": "https://schema.org",
     "@type": "VideoGame",
     "name": "Shield Defender",
-    "description": "Top-down reflex arcade game. Block projectiles fired from four surrounding enemies, survive faster rounds, and chase high scores.",
+    "description": "Four-direction reflex arcade: block projectiles, time Just Guard parries, and survive double bursts and feints to beat your high score.",
     "genre": "Arcade",
     "url": "https://zeroretro.github.io/games/shield-defender/",
     "image": "https://zeroretro.github.io/assets/shield-defender/sd_title.png",
@@ -34,12 +34,23 @@
       "name": "DejaVu Softworks",
       "url": "https://zeroretro.github.io/"
     },
-    "offers": {
-      "@type": "Offer",
-      "price": "0",
-      "priceCurrency": "USD",
-      "url": "https://play.google.com/store/apps/details?id=com.DejaVuSoftworks.ShieldDefender"
-    }
+    "offers": [
+      {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD",
+        "url": "https://play.google.com/store/apps/details?id=com.DejaVuSoftworks.ShieldDefender"
+      },
+      {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD",
+        "url": "https://zeroretro.itch.io/shield-defender"
+      }
+    ],
+    "sameAs": [
+      "https://zeroretro.itch.io/shield-defender"
+    ]
   }
   </script>
 
@@ -141,12 +152,16 @@
             </div>
 
             <p data-i18n="game.summary" class="text-base sm:text-lg text-slateMuted leading-relaxed">
-              Top-down reflex arcade game. Block projectiles fired from four surrounding enemies, survive faster rounds, and chase high scores.
+              Four-direction reflex arcade: block projectiles, time Just Guard parries, and survive double bursts and feints to beat your high score.
             </p>
 
             <div class="flex flex-wrap items-center gap-3 pt-1">
               <a href="https://play.google.com/store/apps/details?id=com.DejaVuSoftworks.ShieldDefender" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-accent hover:bg-accentHover text-obsidian font-display font-semibold text-sm transition-colors">
-                <span data-i18n="game.ctaPlay">Get on Google Play</span>
+                <span data-i18n="game.ctaPlay">Google Play</span>
+                <span class="font-mono text-xs" aria-hidden="true">↗</span>
+              </a>
+              <a href="https://zeroretro.itch.io/shield-defender" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-accent hover:bg-accentHover text-obsidian font-display font-semibold text-sm transition-colors">
+                <span data-i18n="game.ctaItch">Play in browser</span>
                 <span class="font-mono text-xs" aria-hidden="true">↗</span>
               </a>
               <a href="#screenshots" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-surface hover:bg-surfaceElev border border-white/[0.08] font-mono text-xs uppercase tracking-wider text-ink transition-colors">
@@ -184,20 +199,20 @@
 
           <div class="surface-card rounded-2xl bg-surface p-5 space-y-2">
             <div class="font-mono text-[11px] uppercase tracking-wider text-accent">02</div>
-            <h3 data-i18n="f2.title" class="font-display font-semibold text-base text-ink">Escalating Pace</h3>
-            <p data-i18n="f2.desc" class="text-sm text-slateMuted leading-relaxed">Projectile speed and wave frequency increase continuously as the run progresses.</p>
+            <h3 data-i18n="f2.title" class="font-display font-semibold text-base text-ink">Just Guard</h3>
+            <p data-i18n="f2.desc" class="text-sm text-slateMuted leading-relaxed">Time your turns for Just Guard parries and combo multipliers.</p>
           </div>
 
           <div class="surface-card rounded-2xl bg-surface p-5 space-y-2">
             <div class="font-mono text-[11px] uppercase tracking-wider text-accent">03</div>
             <h3 data-i18n="f3.title" class="font-display font-semibold text-base text-ink">Score Attack</h3>
-            <p data-i18n="f3.desc" class="text-sm text-slateMuted leading-relaxed">Track personal bests and push survival streaks in short, focused runs.</p>
+            <p data-i18n="f3.desc" class="text-sm text-slateMuted leading-relaxed">Intercept golden projectiles for double score and survive double bursts and feints.</p>
           </div>
 
           <div class="surface-card rounded-2xl bg-surface p-5 space-y-2">
             <div class="font-mono text-[11px] uppercase tracking-wider text-accent">04</div>
-            <h3 data-i18n="f4.title" class="font-display font-semibold text-base text-ink">Instant Restarts</h3>
-            <p data-i18n="f4.desc" class="text-sm text-slateMuted leading-relaxed">Zero downtime between attempts so you can jump straight back into the next run.</p>
+            <h3 data-i18n="f4.title" class="font-display font-semibold text-base text-ink">Controls &amp; Restarts</h3>
+            <p data-i18n="f4.desc" class="text-sm text-slateMuted leading-relaxed">Restart quickly and play with keyboard, gamepad, mouse or touch.</p>
           </div>
         </div>
       </div>
@@ -249,6 +264,7 @@
       <div class="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-slateMuted">
         <a href="../another-2d-platformer/" class="hover:text-ink transition-colors">Another 2D Platformer</a>
         <a href="https://play.google.com/store/apps/dev?id=7077269128557918003" target="_blank" rel="noopener noreferrer" class="hover:text-ink transition-colors">Google Play ↗</a>
+        <a href="https://zeroretro.itch.io/" target="_blank" rel="noopener noreferrer" class="hover:text-ink transition-colors">itch.io ↗</a>
         <a href="../../privacy.html" data-i18n="footer.privacy" class="hover:text-accent transition-colors underline underline-offset-4 decoration-white/20 hover:decoration-accent">Privacy Policy</a>
       </div>
     </div>
@@ -265,19 +281,20 @@
           'crumb.home': 'Home',
           'crumb.games': 'Games',
           'game.tags': 'REFLEX ARCADE · SCORE ATTACK',
-          'game.summary': 'Top-down reflex arcade game. Block projectiles fired from four surrounding enemies, survive faster rounds, and chase high scores.',
-          'game.ctaPlay': 'Get on Google Play',
+          'game.summary': 'Four-direction reflex arcade: block projectiles, time Just Guard parries, and survive double bursts and feints to beat your high score.',
+          'game.ctaPlay': 'Google Play',
+          'game.ctaItch': 'Play in browser',
           'game.ctaShots': 'View Screenshots',
           'overview.kicker': 'MECHANICS',
           'overview.heading': 'Core Structure',
           'f1.title': '4-Way Defense',
           'f1.desc': 'Four surrounding enemies fire toward the center; orient the shield instantly to block each shot.',
-          'f2.title': 'Escalating Pace',
-          'f2.desc': 'Projectile speed and wave frequency increase continuously as the run progresses.',
+          'f2.title': 'Just Guard',
+          'f2.desc': 'Time your turns for Just Guard parries and combo multipliers.',
           'f3.title': 'Score Attack',
-          'f3.desc': 'Track personal bests and push survival streaks in short, focused runs.',
-          'f4.title': 'Instant Restarts',
-          'f4.desc': 'Zero downtime between attempts so you can jump straight back into the next run.',
+          'f3.desc': 'Intercept golden projectiles for double score and survive double bursts and feints.',
+          'f4.title': 'Controls & Restarts',
+          'f4.desc': 'Restart quickly and play with keyboard, gamepad, mouse or touch.',
           'shots.kicker': 'GALLERY',
           'shots.heading': 'Screenshots',
           'shots.hint': 'Click any image to enlarge',
@@ -290,19 +307,20 @@
           'crumb.home': 'Inicio',
           'crumb.games': 'Juegos',
           'game.tags': 'ARCADE REFLEJOS · SCORE ATTACK',
-          'game.summary': 'Arcade de reflejos en vista cenital. Bloquea proyectiles disparados desde cuatro direcciones, aguanta rondas más rápidas y supera tu récord.',
-          'game.ctaPlay': 'Ver en Google Play',
+          'game.summary': 'Arcade de reflejos en cuatro direcciones: bloquea proyectiles, sincroniza tus Just Guard y supera las ráfagas dobles y fintas para batir tu récord.',
+          'game.ctaPlay': 'Google Play',
+          'game.ctaItch': 'Jugar en el navegador',
           'game.ctaShots': 'Ver capturas',
           'overview.kicker': 'MECÁNICAS',
           'overview.heading': 'Estructura principal',
           'f1.title': 'Defensa en 4 direcciones',
           'f1.desc': 'Cuatro enemigos en el perímetro disparan hacia el centro; orienta el escudo al instante para bloquear cada disparo.',
-          'f2.title': 'Ritmo creciente',
-          'f2.desc': 'La velocidad y la frecuencia de los proyectiles aumentan de forma continua durante la partida.',
+          'f2.title': 'Just Guard',
+          'f2.desc': 'Sincroniza tus giros para conseguir Just Guard y multiplicadores de combo.',
           'f3.title': 'Score Attack',
-          'f3.desc': 'Registra tu mejor marca y alarga cada racha en partidas cortas y directas.',
-          'f4.title': 'Reinicio inmediato',
-          'f4.desc': 'Sin esperas entre intentos para volver a empezar al instante.',
+          'f3.desc': 'Intercepta proyectiles dorados para duplicar la puntuación y supera las ráfagas dobles y fintas.',
+          'f4.title': 'Controles y reinicios',
+          'f4.desc': 'Reinicia rápidamente y juega con teclado, mando, ratón o controles táctiles.',
           'shots.kicker': 'GALERÍA',
           'shots.heading': 'Capturas',
           'shots.hint': 'Haz clic en cualquier imagen para ampliar',
