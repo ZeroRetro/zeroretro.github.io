@@ -28,10 +28,10 @@
         "@type": "Organization",
         "name": "DejaVu Softworks",
         "url": "https://zeroretro.github.io/",
-        "logo": "https://zeroretro.github.io/assets/another-2d-platformer/a2dp_icon.png",
         "sameAs": [
           "https://play.google.com/store/apps/dev?id=7077269128557918003",
-          "https://www.instagram.com/zeroretr0/"
+          "https://www.instagram.com/zeroretr0/",
+          "https://zeroretro.itch.io/"
         ]
       },
       {
@@ -44,7 +44,10 @@
             "name": "Another 2D Platformer",
             "url": "https://zeroretro.github.io/games/another-2d-platformer/",
             "image": "https://zeroretro.github.io/assets/another-2d-platformer/a2dp_title.png",
-            "genre": "Platformer"
+            "genre": "Platformer",
+            "sameAs": [
+              "https://zeroretro.itch.io/another-2d-platformer"
+            ]
           },
           {
             "@type": "VideoGame",
@@ -52,7 +55,10 @@
             "name": "Shield Defender",
             "url": "https://zeroretro.github.io/games/shield-defender/",
             "image": "https://zeroretro.github.io/assets/shield-defender/sd_title.png",
-            "genre": "Arcade"
+            "genre": "Arcade",
+            "sameAs": [
+              "https://zeroretro.itch.io/shield-defender"
+            ]
           }
         ]
       }
@@ -104,11 +110,8 @@
   <!-- ===================================================================== -->
   <header class="sticky top-0 z-40 glass-nav border-b border-white/[0.08]">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-      <!-- Left: Official Studio Logo + Wordmark -->
-      <a href="./" class="flex items-center gap-3 group focus:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-lg p-1 -ml-1">
-        <span class="flex items-center justify-center w-8 h-8 rounded-lg bg-surfaceElev border border-white/[0.08] group-hover:border-accent/50 transition-colors overflow-hidden">
-          <img src="assets/another-2d-platformer/a2dp_icon.png" alt="DejaVu Softworks logo" width="32" height="32" class="pixel-art w-full h-full object-cover" />
-        </span>
+      <!-- Left: Studio Wordmark -->
+      <a href="./" class="flex items-center focus:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-lg p-1 -ml-1">
         <span class="font-display font-semibold text-base tracking-tight text-ink">
           DejaVu <span class="text-slateMuted font-medium">Softworks</span>
         </span>
@@ -184,11 +187,8 @@
   <!-- ===================================================================== -->
   <footer class="border-t border-white/[0.08] bg-surface/50 py-8">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-      <!-- Left: Official Logo + Copyright -->
+      <!-- Left: Copyright -->
       <div class="flex items-center gap-3">
-        <span class="flex items-center justify-center w-7 h-7 rounded-md bg-surfaceElev border border-white/[0.08] overflow-hidden">
-          <img src="assets/another-2d-platformer/a2dp_icon.png" alt="DejaVu Softworks logo" width="28" height="28" class="pixel-art w-full h-full object-cover" />
-        </span>
         <span class="font-mono text-xs text-slateMuted">© 2026 DejaVu Softworks</span>
       </div>
 
@@ -197,6 +197,7 @@
         <button type="button" data-open-game="platformer" class="hover:text-ink transition-colors">Another 2D Platformer</button>
         <button type="button" data-open-game="shield" class="hover:text-ink transition-colors">Shield Defender</button>
         <a href="https://play.google.com/store/apps/dev?id=7077269128557918003" target="_blank" rel="noopener noreferrer" class="hover:text-ink transition-colors">Google Play ↗</a>
+        <a href="https://zeroretro.itch.io/" target="_blank" rel="noopener noreferrer" class="hover:text-ink transition-colors">itch.io ↗</a>
         <a href="privacy.html" data-i18n="footer.privacy" class="hover:text-accent transition-colors underline underline-offset-4 decoration-white/20 hover:decoration-accent">Privacy Policy</a>
       </div>
     </div>
@@ -205,7 +206,7 @@
   <!-- ===================================================================== -->
   <!-- 5. GAME DETAIL MODAL (DEDICATED TOP HEADER + VISIBLE CLOSE BUTTON)    -->
   <!-- ===================================================================== -->
-  <div id="game-modal" class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-obsidian/80 backdrop-blur-md" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true">
+  <div id="game-modal" class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-obsidian/80 backdrop-blur-md" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true" inert>
     <div class="modal-panel relative w-full max-w-2xl max-h-[90vh] flex flex-col rounded-2xl bg-surface border border-white/[0.12] shadow-[0_30px_80px_-15px_rgba(0,0,0,0.95)] overflow-hidden">
 
       <!-- Dedicated Modal Header Bar (Always Visible, High-Contrast Close Button) -->
@@ -263,7 +264,7 @@
               <div id="modal-spec-scope" class="font-mono text-xs text-ink mt-1 font-medium">—</div>
             </div>
             <div class="p-3.5">
-              <div data-i18n="spec.store" class="font-mono text-[10px] uppercase tracking-wider text-slateMuted">Store</div>
+              <div data-i18n="spec.store" class="font-mono text-[10px] uppercase tracking-wider text-slateMuted">Platforms</div>
               <div id="modal-spec-store" class="font-mono text-xs text-ink mt-1 font-medium">—</div>
             </div>
           </div>
@@ -274,7 +275,11 @@
       <div class="shrink-0 px-5 py-3.5 bg-surfaceElev border-t border-white/[0.08] flex flex-wrap items-center justify-between gap-3">
         <div class="flex flex-wrap items-center gap-3">
           <a id="modal-play-link" href="" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-accent hover:bg-accentHover text-obsidian font-display font-semibold text-sm transition-colors">
-            <span data-i18n="modal.openPlay">Get on Google Play</span>
+            <span data-i18n="modal.openPlay">Google Play</span>
+            <span class="font-mono text-xs" aria-hidden="true">↗</span>
+          </a>
+          <a id="modal-itch-link" href="" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-accent hover:bg-accentHover text-obsidian font-display font-semibold text-sm transition-colors">
+            <span data-i18n="modal.openItch">Play in browser</span>
             <span class="font-mono text-xs" aria-hidden="true">↗</span>
           </a>
           <a id="modal-page-link" href="" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-surface hover:bg-white/[0.08] border border-white/[0.08] font-mono text-xs uppercase tracking-wider text-ink transition-colors">
@@ -312,8 +317,10 @@
           'spec.genre': 'Genre',
           'spec.visual': 'Visual Style',
           'spec.scope': 'Format / Scope',
-          'spec.store': 'Store',
-          'modal.openPlay': 'Get on Google Play',
+          'spec.store': 'Platforms',
+          'modal.openPlay': 'Google Play',
+          'modal.openItch': 'Play in browser',
+          'card.openItch': 'Play in browser',
           'modal.fullPage': 'Full Page',
           'modal.close': 'Close'
         },
@@ -329,8 +336,10 @@
           'spec.genre': 'Género',
           'spec.visual': 'Estilo visual',
           'spec.scope': 'Formato / Alcance',
-          'spec.store': 'Tienda',
-          'modal.openPlay': 'Ver en Google Play',
+          'spec.store': 'Plataformas',
+          'modal.openPlay': 'Google Play',
+          'modal.openItch': 'Jugar en el navegador',
+          'card.openItch': 'Jugar en el navegador',
           'modal.fullPage': 'Ficha completa',
           'modal.close': 'Cerrar'
         }
@@ -357,6 +366,7 @@
           ],
           pageUrl: 'games/another-2d-platformer/',
           playUrl: 'https://play.google.com/store/apps/details?id=com.DejaVuSoftworks.Another2DPlatformer',
+          itchUrl: 'https://zeroretro.itch.io/another-2d-platformer',
           tags: {
             en: ['PLATFORMER', '16 LEVELS', 'PIXEL ART'],
             es: ['PLATAFORMAS', '16 NIVELES', 'PIXEL ART']
@@ -368,12 +378,12 @@
           mechanics: {
             en: [
               '16 self-contained levels with progressive obstacle layouts and enemy patterns.',
-              'Direct movement and jump controls built for consistent platforming.',
+              'Play with keyboard, gamepad or touch controls.',
               'Coin collection and 3-star completion rating on every stage.'
             ],
             es: [
               '16 niveles cerrados con diseño progresivo de obstáculos y patrones enemigos.',
-              'Controles directos de movimiento y salto con respuesta consistente.',
+              'Juega con teclado, mando o controles táctiles.',
               'Recolección de monedas y valoración de hasta 3 estrellas en cada fase.'
             ]
           },
@@ -381,7 +391,7 @@
             genre: { en: '2D Platformer', es: 'Plataformas 2D' },
             visual: { en: '2D Pixel Art', es: 'Pixel Art 2D' },
             scope: { en: '16 Handcrafted Levels', es: '16 niveles a mano' },
-            store: { en: 'Google Play', es: 'Google Play' }
+            store: { en: 'Google Play · itch.io', es: 'Google Play · itch.io' }
           }
         },
         {
@@ -398,31 +408,34 @@
           ],
           pageUrl: 'games/shield-defender/',
           playUrl: 'https://play.google.com/store/apps/details?id=com.DejaVuSoftworks.ShieldDefender',
+          itchUrl: 'https://zeroretro.itch.io/shield-defender',
           tags: {
             en: ['REFLEX ARCADE', 'SCORE ATTACK'],
             es: ['ARCADE REFLEJOS', 'SCORE ATTACK']
           },
           description: {
-            en: 'Top-down reflex arcade game. Block projectiles fired from four surrounding enemies, survive faster rounds, and chase high scores.',
-            es: 'Arcade de reflejos en vista cenital. Bloquea proyectiles disparados desde cuatro direcciones, aguanta rondas más rápidas y supera tu récord.'
+            en: 'Four-direction reflex arcade: block projectiles, time Just Guard parries, and survive double bursts and feints to beat your high score.',
+            es: 'Arcade de reflejos en cuatro direcciones: bloquea proyectiles, sincroniza tus Just Guard y supera las ráfagas dobles y fintas para batir tu récord.'
           },
           mechanics: {
             en: [
               'Four surrounding enemies firing projectiles toward the center.',
-              'Instant 4-way shield orientation to deflect incoming shots.',
-              'Escalating projectile speed with immediate round restarts for score chasing.'
+              'Time your turns for Just Guard parries and combo multipliers.',
+              'Intercept golden projectiles for double score; watch for double bursts and feints.',
+              'Play with keyboard, gamepad, mouse or touch controls.'
             ],
             es: [
               'Cuatro enemigos en el perímetro disparando proyectiles hacia el centro.',
-              'Orientación instantánea del escudo en 4 direcciones para desviar disparos.',
-              'Velocidad creciente y reinicio inmediato entre partidas para buscar récords.'
+              'Sincroniza tus giros para conseguir Just Guard y multiplicadores de combo.',
+              'Intercepta proyectiles dorados para duplicar la puntuación y supera las ráfagas dobles y fintas.',
+              'Juega con teclado, mando, ratón o controles táctiles.'
             ]
           },
           specs: {
             genre: { en: 'Reflex Arcade', es: 'Arcade de reflejos' },
             visual: { en: '2D Arcade', es: 'Arcade 2D' },
             scope: { en: 'Endless Score Attack', es: 'Rondas infinitas / Récord' },
-            store: { en: 'Google Play', es: 'Google Play' }
+            store: { en: 'Google Play · itch.io', es: 'Google Play · itch.io' }
           }
         }
       ];
@@ -475,21 +488,26 @@
               </div>
 
               <!-- Footer Action Row -->
-              <div class="pt-4 border-t border-white/[0.08] flex items-center justify-between gap-4">
-                <button type="button" class="details-btn inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider text-ink hover:text-accent transition-colors">
-                  <span>${I18N[lang]['card.details']}</span>
-                  <span aria-hidden="true">→</span>
-                </button>
-                <a href="${game.playUrl}" target="_blank" rel="noopener noreferrer" class="play-ext-link inline-flex items-center gap-1 font-mono text-xs uppercase tracking-wider text-slateMuted hover:text-ink transition-colors">
+              <div class="pt-4 border-t border-white/[0.08] flex flex-wrap items-center gap-2">
+                <a href="${game.playUrl}" target="_blank" rel="noopener noreferrer" class="play-ext-link inline-flex items-center justify-center gap-2 px-3 py-2.5 min-h-[44px] rounded-lg bg-accent hover:bg-accentHover text-obsidian font-display font-semibold text-sm transition-colors focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface">
                   <span>Google Play</span>
                   <span aria-hidden="true">↗</span>
                 </a>
+                <a href="${game.itchUrl}" target="_blank" rel="noopener noreferrer" class="play-ext-link inline-flex items-center justify-center gap-2 px-3 py-2.5 min-h-[44px] rounded-lg bg-accent hover:bg-accentHover text-obsidian font-display font-semibold text-sm transition-colors focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface">
+                  <span>${I18N[lang]['card.openItch']}</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+                <button type="button" class="details-btn inline-flex items-center min-h-[44px] gap-1.5 px-2 font-mono text-xs uppercase tracking-wider text-ink hover:text-accent transition-colors">
+                  <span>${I18N[lang]['card.details']}</span>
+                  <span aria-hidden="true">→</span>
+                </button>
               </div>
             </div>
           `;
 
-          const playLink = card.querySelector('.play-ext-link');
-          playLink.addEventListener('click', (e) => e.stopPropagation());
+          card.querySelectorAll('.play-ext-link').forEach((link) => {
+            link.addEventListener('click', (e) => e.stopPropagation());
+          });
 
           const detailsBtn = card.querySelector('.details-btn');
           detailsBtn.addEventListener('click', (e) => {
@@ -566,6 +584,7 @@
         document.getElementById('modal-spec-scope').textContent = game.specs.scope[lang];
         document.getElementById('modal-spec-store').textContent = game.specs.store[lang];
         document.getElementById('modal-play-link').href = game.playUrl;
+        document.getElementById('modal-itch-link').href = game.itchUrl;
         document.getElementById('modal-page-link').href = game.pageUrl;
       }
 
@@ -575,6 +594,7 @@
         populateGameModal(gameId);
 
         gameModal.classList.add('is-open');
+        gameModal.inert = false;
         gameModal.setAttribute('aria-hidden', 'false');
         document.body.style.overflow = 'hidden';
         modalCloseBtn.focus();
@@ -583,6 +603,7 @@
       function closeGameModal() {
         state.activeModalGameId = null;
         gameModal.classList.remove('is-open');
+        gameModal.inert = true;
         gameModal.setAttribute('aria-hidden', 'true');
         document.body.style.overflow = '';
         if (state.lastFocusedEl && typeof state.lastFocusedEl.focus === 'function') {
@@ -601,8 +622,20 @@
       });
 
       document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && gameModal.classList.contains('is-open')) {
+        if (!gameModal.classList.contains('is-open')) return;
+        if (e.key === 'Escape') {
           closeGameModal();
+        } else if (e.key === 'Tab') {
+          const focusables = [...gameModal.querySelectorAll('button:not([disabled]), a[href]')];
+          const first = focusables[0];
+          const last = focusables[focusables.length - 1];
+          if (e.shiftKey && document.activeElement === first) {
+            e.preventDefault();
+            last.focus();
+          } else if (!e.shiftKey && document.activeElement === last) {
+            e.preventDefault();
+            first.focus();
+          }
         }
       });
 

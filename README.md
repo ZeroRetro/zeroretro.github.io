@@ -11,6 +11,11 @@ Static website for DejaVu Softworks, published with GitHub Pages at
 - Shared privacy policy: [privacy.html](https://zeroretro.github.io/privacy.html)
 - AdMob authorized sellers: [app-ads.txt](https://zeroretro.github.io/app-ads.txt)
 
+## Play on itch.io
+
+- [Another 2D Platformer](https://zeroretro.itch.io/another-2d-platformer)
+- [Shield Defender](https://zeroretro.itch.io/shield-defender)
+
 ## Project structure
 
 ```text
@@ -32,7 +37,9 @@ styles.css                 # shared visual styles
 2. Create `games/<game-slug>/index.html`, using an existing game page as a
    starting point and keeping paths relative to that directory.
 3. Add a card linking to the new game page in `index.html`.
-4. Link the game to its store page when it is available.
+4. Set `playUrl` and `itchUrl` in the homepage game registry to the published
+   Google Play and itch.io pages; add the same available links to the detail page
+   and its structured metadata. Update the English and Spanish copy.
 5. Confirm that the shared privacy policy accurately reflects the services the
    game uses. Create a separate policy only when the game collects or shares
    data differently.
