@@ -27,6 +27,8 @@ games/
   shield-defender/         # game detail page
 app-ads.txt                # AdMob authorized-sellers file
 index.html                 # DejaVu Softworks homepage
+games-data.js              # catalog, quick views and press kits
+scripts.js                 # shared translations, dialogs and gallery
 privacy.html               # policy shared by the studio's games
 styles.css                 # shared visual styles
 ```
@@ -36,13 +38,22 @@ styles.css                 # shared visual styles
 1. Add its artwork and screenshots under `assets/<game-slug>/`.
 2. Create `games/<game-slug>/index.html`, using an existing game page as a
    starting point and keeping paths relative to that directory.
-3. Add a card linking to the new game page in `index.html`.
-4. Set `playUrl` and `itchUrl` in the homepage game registry to the published
+3. Add a game to `games-data.js` with its `pageUrl` and match its `id` to
+   the game page's `data-game` attribute. The homepage renders cards automatically.
+4. Set `playUrl` and `itchUrl` in the registry to the published
    Google Play and itch.io pages; add the same available links to the detail page
    and its structured metadata. Update the English and Spanish copy.
 5. Confirm that the shared privacy policy accurately reflects the services the
    game uses. Create a separate policy only when the game collects or shares
    data differently.
+
+## Optional game assets
+
+Set `previewVideo` to a site-relative path such as `assets/shield-defender/preview.webm`
+or use an MP4. Leave it empty to use `previewGif` or the static cover.
+Set `pressKitUrl` to a path such as `assets/shield-defender/presskit.zip`
+only when the archive ships with the site. Leave optional fields empty
+when those files are absent.
 
 ## GitHub Pages
 

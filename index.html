@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth dark">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -17,7 +17,7 @@
   <meta name="twitter:title" content="DejaVu Softworks — Indie Game Studio" />
   <meta name="twitter:description" content="Published indie games by DejaVu Softworks: Another 2D Platformer and Shield Defender." />
   <meta name="twitter:image" content="https://zeroretro.github.io/assets/another-2d-platformer/a2dp_title.png" />
-  <meta name="theme-color" content="#0B0C10" />
+  <meta name="theme-color" content="#16161A" />
   <link rel="icon" href="assets/another-2d-platformer/a2dp_icon.png" />
 
   <script type="application/ld+json">
@@ -66,261 +66,159 @@
   }
   </script>
 
-  <!-- Google Fonts: Space Grotesk (Headings), Inter (Body), JetBrains Mono (Metadata & Specs) -->
+  <!-- Fonts: Archivo Black (headings & numbers), DM Sans (body), JetBrains Mono (labels & metadata) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
 
-  <!-- Tailwind CSS CDN (no build step required for GitHub Pages) -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          colors: {
-            obsidian: '#0B0C10',
-            surface: '#13151B',
-            surfaceElev: '#181B23',
-            ink: '#F3F4F6',
-            slateMuted: '#949BA8',
-            accent: '#FF6B35',
-            accentHover: '#FF8050',
-          },
-          fontFamily: {
-            display: ['"Space Grotesk"', 'system-ui', 'sans-serif'],
-            sans: ['"Inter"', 'system-ui', 'sans-serif'],
-            mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
-          },
-        },
-      },
-    };
-  </script>
-
-  <link rel="stylesheet" href="styles.css?v=2026" />
+  <link rel="stylesheet" href="styles.css?v=cz-2" />
 </head>
-<body class="min-h-screen flex flex-col bg-obsidian text-ink font-sans antialiased selection:bg-accent/30 selection:text-ink overflow-x-hidden">
+<body data-root="">
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
 
-  <!-- Background Layers -->
-  <div class="fixed inset-0 pointer-events-none bg-editorial-grid opacity-80 -z-20"></div>
-  <div class="fixed inset-0 pointer-events-none hero-ambient -z-10"></div>
+  <div class="comic-sheet">
+    <!-- ===================================================================== -->
+    <!-- HEADER                                                               -->
+    <!-- ===================================================================== -->
+    <header class="site-header">
+      <a class="brand" href="./">DejaVu <span class="brand__a">Softworks</span></a>
 
-  <!-- ===================================================================== -->
-  <!-- 1. FLOATING GLASSMORPHISM NAVBAR                                      -->
-  <!-- ===================================================================== -->
-  <header class="sticky top-0 z-40 glass-nav border-b border-white/[0.08]">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-      <!-- Left: Studio Wordmark -->
-      <a href="./" class="flex items-center focus:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-lg p-1 -ml-1">
-        <span class="font-display font-semibold text-base tracking-tight text-ink">
-          DejaVu <span class="text-slateMuted font-medium">Softworks</span>
-        </span>
-      </a>
-
-      <!-- Right: Social Link + EN / ES Language Toggle -->
-      <div class="flex items-center gap-2 sm:gap-5">
-        <nav class="hidden sm:flex items-center gap-5 text-sm text-slateMuted" aria-label="Main navigation">
-          <a href="https://www.instagram.com/zeroretr0/" target="_blank" rel="noopener noreferrer" class="hover:text-ink transition-colors inline-flex items-center gap-1">
-            <span>Instagram</span><span class="font-mono text-xs text-slateMuted/80" aria-hidden="true">↗</span>
-          </a>
+      <div class="site-header__tools">
+        <nav class="site-nav" data-i18n-aria="nav.main" aria-label="Main navigation">
+          <a class="instagram-link" href="https://www.instagram.com/zeroretr0/" target="_blank" rel="noopener noreferrer" title="Instagram"><img src="assets/instagram.svg" alt="Instagram" width="26" height="26" /></a>
         </nav>
-
-        <!-- EN / ES Toggle -->
-        <div class="inline-flex items-center p-0.5 rounded-lg bg-surface border border-white/[0.08] font-mono text-[11px]" role="group" aria-label="Language switcher">
-          <button id="lang-en" type="button" class="px-2.5 py-1 rounded-md font-medium transition-colors bg-white/[0.12] text-ink" aria-pressed="true">EN</button>
-          <button id="lang-es" type="button" class="px-2.5 py-1 rounded-md font-medium transition-colors text-slateMuted hover:text-ink" aria-pressed="false">ES</button>
+        <div class="lang-switch" role="group" data-i18n-aria="lang.label" aria-label="Language">
+          <button type="button" class="lang-switch__btn" data-lang-btn="en" aria-pressed="true" lang="en">EN</button>
+          <button type="button" class="lang-switch__btn" data-lang-btn="es" aria-pressed="false" lang="es">ES</button>
         </div>
-
-        <!-- Mobile Menu Toggle -->
-        <button id="mobile-menu-btn" type="button" class="sm:hidden p-2 rounded-lg border border-white/[0.08] bg-surface text-slateMuted hover:text-ink" aria-label="Toggle navigation menu" aria-expanded="false">
-          <svg id="menu-icon-open" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-          <svg id="menu-icon-close" class="w-5 h-5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6l-12 12"/></svg>
-        </button>
       </div>
-    </div>
+    </header>
 
-    <!-- Mobile Navigation Drawer -->
-    <div id="mobile-drawer" class="hidden sm:hidden border-t border-white/[0.08] bg-obsidian/95 px-4 py-3 space-y-1">
-      <a href="https://www.instagram.com/zeroretr0/" target="_blank" rel="noopener noreferrer" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm text-slateMuted hover:text-ink hover:bg-white/[0.05]">Instagram ↗</a>
-    </div>
-  </header>
-
-  <main id="top" class="flex-1">
-    <!-- =================================================================== -->
-    <!-- 2. GAMES SECTION (2-COLUMN BALANCED SHOWCASE)                       -->
-    <!-- =================================================================== -->
-    <section id="games" class="pt-12 pb-16 sm:pt-16 sm:pb-20">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-
-        <!-- Section Header -->
-        <div class="flex items-end justify-between gap-4 mb-10">
+    <!-- ===================================================================== -->
+    <!-- CATALOG                                                              -->
+    <!-- ===================================================================== -->
+    <main id="main" class="page-body" tabindex="-1">
+      <section id="games" aria-labelledby="games-heading">
+        <div class="catalog-head">
           <div>
-            <div data-i18n="games.kicker" class="font-mono text-[11px] uppercase tracking-widest text-accent mb-2">CATALOG</div>
-            <h1 data-i18n="games.heading" class="font-display font-bold text-3xl sm:text-4xl tracking-tight text-ink">Published Games</h1>
+            <span class="eyebrow" data-i18n="games.kicker">CATALOG</span>
+            <h1 id="games-heading" class="page-title" data-i18n="games.heading">Published Games</h1>
           </div>
-          <span data-i18n="games.count" class="hidden sm:inline-block font-mono text-xs uppercase tracking-wider text-slateMuted">2 TITLES</span>
+          <span class="count-badge" data-i18n="games.count">2 TITLES</span>
         </div>
 
-        <!-- 2-Column Equal-Width Grid -->
-        <div id="games-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
-          <!-- Cards populated dynamically from GAMES registry -->
-        </div>
+        <!-- Panels rendered from games-data.js -->
+        <div id="games-grid" class="catalog-grid"></div>
+
+        <noscript>
+          <ul class="noscript-list">
+            <li><a class="btn btn--secondary" href="games/another-2d-platformer/">Another 2D Platformer →</a></li>
+            <li><a class="btn btn--secondary" href="games/shield-defender/">Shield Defender →</a></li>
+          </ul>
+        </noscript>
+      </section>
+
+      <!-- Studio bio — yellow narrative caption -->
+      <section class="caption-box" aria-labelledby="studio-label">
+        <span id="studio-label" class="caption-box__label" data-i18n="studio.label">Studio</span>
+        <p class="caption-box__text" data-i18n="studio.summary">DejaVu Softworks is an independent studio focused on compact, mechanics-first games with clear rules and responsive controls.</p>
+      </section>
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- FOOTER (colophon)                                                    -->
+    <!-- ===================================================================== -->
+    <footer class="site-footer">
+      <span>© DejaVu Softworks</span>
+      <div class="footer-links">
+        <a href="https://play.google.com/store/apps/dev?id=7077269128557918003" target="_blank" rel="noopener noreferrer">Google Play ↗</a>
+        <a href="https://zeroretro.itch.io/" target="_blank" rel="noopener noreferrer">itch.io ↗</a>
+        <a href="privacy.html" data-i18n="footer.privacy">Privacy Policy</a>
       </div>
-    </section>
-
-    <!-- =================================================================== -->
-    <!-- 3. COMPACT STUDIO INFO STRIP (MINIMALIST, FACTUAL)                  -->
-    <!-- =================================================================== -->
-    <section class="pb-16 sm:pb-24">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
-        <div class="rounded-2xl bg-surface border border-white/[0.08] p-6 sm:p-7">
-          <p data-i18n="studio.summary" class="text-sm sm:text-base text-slateMuted leading-relaxed max-w-3xl">
-            DejaVu Softworks is an independent studio focused on compact, mechanics-first games with clear rules and responsive controls.
-          </p>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- ===================================================================== -->
-  <!-- 4. CLEAN FOOTER (NO DUPLICATE HEADER LINKS)                           -->
-  <!-- ===================================================================== -->
-  <footer class="border-t border-white/[0.08] bg-surface/50 py-8">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-      <!-- Left: Copyright -->
-      <div class="flex items-center gap-3">
-        <span class="font-mono text-xs text-slateMuted">© 2026 DejaVu Softworks</span>
-      </div>
-
-      <!-- Right: Developer Platforms & Privacy Policy -->
-      <div class="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-slateMuted">
-        <a href="https://play.google.com/store/apps/dev?id=7077269128557918003" target="_blank" rel="noopener noreferrer" class="hover:text-ink transition-colors">Google Play ↗</a>
-        <a href="https://zeroretro.itch.io/" target="_blank" rel="noopener noreferrer" class="hover:text-ink transition-colors">itch.io ↗</a>
-        <a href="privacy.html" data-i18n="footer.privacy" class="hover:text-accent transition-colors underline underline-offset-4 decoration-white/20 hover:decoration-accent">Privacy Policy</a>
-      </div>
-    </div>
-  </footer>
-
-  <!-- ===================================================================== -->
-  <!-- 5. GAME DETAIL MODAL (DEDICATED TOP HEADER + VISIBLE CLOSE BUTTON)    -->
-  <!-- ===================================================================== -->
-  <div id="game-modal" class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-obsidian/80 backdrop-blur-md" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true" inert>
-    <div class="modal-panel relative w-full max-w-2xl max-h-[90vh] flex flex-col rounded-2xl bg-surface border border-white/[0.12] shadow-[0_30px_80px_-15px_rgba(0,0,0,0.95)] overflow-hidden">
-
-      <!-- Dedicated Modal Header Bar (Always Visible, High-Contrast Close Button) -->
-      <div class="shrink-0 flex items-center justify-between gap-4 px-5 py-3.5 bg-surfaceElev border-b border-white/[0.08]">
-        <div class="flex items-center gap-3 min-w-0">
-          <img id="modal-icon" src="" alt="" width="36" height="36" class="pixel-art w-9 h-9 rounded-lg border border-white/[0.1] bg-obsidian shrink-0 object-cover" />
-          <div class="min-w-0">
-            <div id="modal-tags" class="font-mono text-[10px] uppercase tracking-wider text-accent leading-snug">PLATFORMER · 16 LEVELS · PIXEL ART</div>
-            <h3 id="modal-title" class="font-display font-bold text-lg sm:text-xl text-ink tracking-tight leading-tight">Game Title</h3>
-          </div>
-        </div>
-
-        <button id="modal-close-btn" type="button" class="shrink-0 inline-flex items-center justify-center w-9 h-9 rounded-lg bg-obsidian hover:bg-white/[0.08] border border-white/[0.16] hover:border-accent/60 text-ink transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent" aria-label="Close modal">
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
-        </button>
-      </div>
-
-      <!-- Scrollable Modal Body -->
-      <div class="overflow-y-auto flex-1">
-        <!-- Main Artwork / Screenshot Viewer -->
-        <div class="bg-[#08090D] border-b border-white/[0.08]">
-          <div class="relative aspect-video overflow-hidden flex items-center justify-center">
-            <img id="modal-main-img" src="" alt="" class="pixel-art w-full h-full object-contain block" />
-          </div>
-          <!-- Thumbnail Strip -->
-          <div id="modal-thumbs" class="no-scrollbar flex items-center gap-2 px-5 py-2.5 bg-surfaceElev/80 border-t border-white/[0.08] overflow-x-auto">
-            <!-- Populated dynamically -->
-          </div>
-        </div>
-
-        <!-- Modal Details -->
-        <div class="p-5 sm:p-6 space-y-5">
-          <p id="modal-description" class="text-sm sm:text-base text-slateMuted leading-relaxed"></p>
-
-          <!-- Mechanics Breakdown (3 Short Factual Bullet Points) -->
-          <div class="space-y-2.5">
-            <h4 data-i18n="modal.mechanics" class="font-mono text-xs uppercase tracking-wider text-ink">Mechanics</h4>
-            <ul id="modal-mechanics-list" class="space-y-2 text-sm text-slateMuted">
-              <!-- Populated dynamically -->
-            </ul>
-          </div>
-
-          <!-- Clean 2x2 Technical Spec Grid -->
-          <div class="rounded-xl bg-surfaceElev border border-white/[0.08] grid grid-cols-2 divide-x divide-y divide-white/[0.08] overflow-hidden">
-            <div class="p-3.5">
-              <div data-i18n="spec.genre" class="font-mono text-[10px] uppercase tracking-wider text-slateMuted">Genre</div>
-              <div id="modal-spec-genre" class="font-mono text-xs text-ink mt-1 font-medium">—</div>
-            </div>
-            <div class="p-3.5">
-              <div data-i18n="spec.visual" class="font-mono text-[10px] uppercase tracking-wider text-slateMuted">Visual Style</div>
-              <div id="modal-spec-visual" class="font-mono text-xs text-ink mt-1 font-medium">—</div>
-            </div>
-            <div class="p-3.5">
-              <div data-i18n="spec.scope" class="font-mono text-[10px] uppercase tracking-wider text-slateMuted">Format / Scope</div>
-              <div id="modal-spec-scope" class="font-mono text-xs text-ink mt-1 font-medium">—</div>
-            </div>
-            <div class="p-3.5">
-              <div data-i18n="spec.store" class="font-mono text-[10px] uppercase tracking-wider text-slateMuted">Platforms</div>
-              <div id="modal-spec-store" class="font-mono text-xs text-ink mt-1 font-medium">—</div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Sticky Modal Footer -->
-      <div class="shrink-0 px-5 py-3.5 bg-surfaceElev border-t border-white/[0.08] flex flex-wrap items-center justify-between gap-3">
-        <div class="flex flex-wrap items-center gap-3">
-          <a id="modal-play-link" href="" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-accent hover:bg-accentHover text-obsidian font-display font-semibold text-sm transition-colors">
-            <span data-i18n="modal.openPlay">Google Play</span>
-            <span class="font-mono text-xs" aria-hidden="true">↗</span>
-          </a>
-          <a id="modal-itch-link" href="" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-accent hover:bg-accentHover text-obsidian font-display font-semibold text-sm transition-colors">
-            <span data-i18n="modal.openItch">Play in browser</span>
-            <span class="font-mono text-xs" aria-hidden="true">↗</span>
-          </a>
-          <a id="modal-page-link" href="" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-surface hover:bg-white/[0.08] border border-white/[0.08] font-mono text-xs uppercase tracking-wider text-ink transition-colors">
-            <span data-i18n="modal.fullPage">Full Page</span>
-            <span aria-hidden="true">→</span>
-          </a>
-        </div>
-        <button id="modal-dismiss-btn" type="button" data-i18n="modal.close" class="px-4 py-2.5 rounded-xl bg-surface hover:bg-white/[0.08] border border-white/[0.08] font-mono text-xs uppercase tracking-wider text-slateMuted hover:text-ink transition-colors">
-          Close
-        </button>
-      </div>
-    </div>
+    </footer>
   </div>
 
   <!-- ===================================================================== -->
-  <!-- APPLICATION SCRIPT: I18N, REAL GAME DATA, INTERACTIONS & MODAL        -->
+  <!-- QUICK VIEW (game details)                                            -->
   <!-- ===================================================================== -->
+  <dialog id="game-modal" class="comic-dialog comic-dialog--details" aria-labelledby="modal-title">
+    <div class="comic-dialog__top">
+      <div class="title-row">
+        <img id="modal-icon" class="game-icon pixel-art" src="data:," alt="" width="48" height="48" />
+        <div class="comic-dialog__heading">
+          <p id="modal-tags" class="meta-tags"></p>
+          <h2 id="modal-title" class="comic-dialog__title">Game</h2>
+        </div>
+      </div>
+      <button type="button" id="modal-close-btn" class="icon-btn" data-dialog-close data-i18n-aria="modal.closeAria" aria-label="Close dialog">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+
+    <div class="comic-dialog__body">
+      <figure class="viewer">
+        <img id="modal-main-img" src="data:," alt="" width="1280" height="720" />
+      </figure>
+      <div id="modal-thumbs" class="thumb-strip" role="group" data-i18n-aria="modal.thumbs" aria-label="Screenshots"></div>
+
+      <p id="modal-description" class="lead"></p>
+
+      <section class="stack-sm" aria-labelledby="modal-mech-heading">
+        <h3 id="modal-mech-heading" class="section-label" data-i18n="modal.mechanics">Mechanics</h3>
+        <ul id="modal-mechanics-list" class="mech-list"></ul>
+      </section>
+
+      <dl class="spec-grid">
+        <div class="spec-cell"><dt data-i18n="spec.genre">Genre</dt><dd id="modal-spec-genre">—</dd></div>
+        <div class="spec-cell"><dt data-i18n="spec.visual">Visual Style</dt><dd id="modal-spec-visual">—</dd></div>
+        <div class="spec-cell"><dt data-i18n="spec.scope">Format / Scope</dt><dd id="modal-spec-scope">—</dd></div>
+        <div class="spec-cell"><dt data-i18n="spec.store">Platforms</dt><dd id="modal-spec-store">—</dd></div>
+      </dl>
+    </div>
+
+    <div class="comic-dialog__actions">
+      <a id="modal-play-link" class="btn btn--primary" href="https://play.google.com/store/apps/dev?id=7077269128557918003" target="_blank" rel="noopener noreferrer">
+        <span data-i18n="modal.openPlay">Google Play</span><span class="btn__icon" aria-hidden="true">↗</span>
+      </a>
+      <a id="modal-itch-link" class="btn btn--secondary btn--browser" href="https://zeroretro.itch.io/" target="_blank" rel="noopener noreferrer">
+        <span data-i18n="modal.openItch">Play in browser</span><span class="btn__icon" aria-hidden="true">↗</span>
+      </a>
+      <a id="modal-page-link" class="btn btn--ghost" href="./">
+        <span data-i18n="modal.fullPage">Full Page</span><span class="btn__icon" aria-hidden="true">→</span>
+      </a>
+      <button type="button" id="modal-dismiss-btn" class="btn btn--ghost btn--end" data-dialog-close data-i18n="modal.close">Close</button>
+    </div>
+  </dialog>
+
+  <script src="games-data.js?v=cz-2"></script>
+  <script src="scripts.js?v=cz-2"></script>
   <script>
     (function () {
       'use strict';
 
       /* -------------------------------------------------------------------
-       * 1. LOCALIZATION DICTIONARY (EN / ES) — DIRECT & FACTUAL
+       * 1. HOMEPAGE DICTIONARY (EN / ES)
        * ------------------------------------------------------------------- */
-      const I18N = {
+      DV.extend({
         en: {
           'doc.title': 'DejaVu Softworks — Indie Game Studio',
           'games.kicker': 'CATALOG',
           'games.heading': 'Published Games',
           'games.count': '2 TITLES',
           'card.details': 'Details',
-          'studio.summary': 'DejaVu Softworks is an independent studio focused on compact, mechanics-first games with clear rules and responsive controls.',
-          'footer.privacy': 'Privacy Policy',
+          'card.detailsAria': 'Details: {title}',
+          'card.openItch': 'Play in browser',
+          'card.preview': 'Gameplay',
+          'studio.label': 'Studio',
           'modal.mechanics': 'Mechanics',
-          'spec.genre': 'Genre',
-          'spec.visual': 'Visual Style',
-          'spec.scope': 'Format / Scope',
-          'spec.store': 'Platforms',
+          'modal.thumbs': 'Screenshots',
+          'modal.image': 'Image {n} of {total}',
           'modal.openPlay': 'Google Play',
           'modal.openItch': 'Play in browser',
-          'card.openItch': 'Play in browser',
           'modal.fullPage': 'Full Page',
-          'modal.close': 'Close'
+          'alt.artwork': '{title} artwork',
+          'alt.shot': '{title} screenshot {n}',
+          'alt.icon': '{title} icon'
         },
         es: {
           'doc.title': 'DejaVu Softworks — Estudio de videojuegos indie',
@@ -328,390 +226,259 @@
           'games.heading': 'Juegos publicados',
           'games.count': '2 TÍTULOS',
           'card.details': 'Detalles',
-          'studio.summary': 'DejaVu Softworks es un estudio independiente centrado en juegos compactos con reglas claras y controles precisos.',
-          'footer.privacy': 'Política de privacidad',
+          'card.detailsAria': 'Detalles: {title}',
+          'card.openItch': 'Jugar en web',
+          'card.preview': 'Gameplay',
+          'studio.label': 'Estudio',
           'modal.mechanics': 'Mecánicas',
-          'spec.genre': 'Género',
-          'spec.visual': 'Estilo visual',
-          'spec.scope': 'Formato / Alcance',
-          'spec.store': 'Plataformas',
+          'modal.thumbs': 'Capturas',
+          'modal.image': 'Imagen {n} de {total}',
           'modal.openPlay': 'Google Play',
-          'modal.openItch': 'Jugar en el navegador',
-          'card.openItch': 'Jugar en el navegador',
+          'modal.openItch': 'Jugar en web',
           'modal.fullPage': 'Ficha completa',
-          'modal.close': 'Cerrar'
+          'alt.artwork': 'Arte de portada de {title}',
+          'alt.shot': 'Captura {n} de {title}',
+          'alt.icon': 'Icono de {title}'
         }
-      };
+      });
+
+      var esc = DV.escapeHtml;
+      var GAMES = DV.games;
+      var canHoverPreview =
+        window.matchMedia('(hover: hover) and (pointer: fine)').matches &&
+        !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
       /* -------------------------------------------------------------------
-       * 2. PUBLISHED GAMES REGISTRY (ONLY THE 2 PUBLISHED TITLES)
+       * 2. CATALOG PANELS
        * ------------------------------------------------------------------- */
-      const GAMES = [
-        {
-          id: 'platformer',
-          title: 'Another 2D Platformer',
-          icon: 'assets/another-2d-platformer/a2dp_icon.png',
-          titleArt: 'assets/another-2d-platformer/a2dp_title.png',
-          gallery: [
-            'assets/another-2d-platformer/a2dp_title.png',
-            'assets/another-2d-platformer/a2dp_1.png',
-            'assets/another-2d-platformer/a2dp_2.png',
-            'assets/another-2d-platformer/a2dp_3.png',
-            'assets/another-2d-platformer/a2dp_4.png',
-            'assets/another-2d-platformer/a2dp_5.png',
-            'assets/another-2d-platformer/a2dp_6.png',
-            'assets/another-2d-platformer/a2dp_7.png'
-          ],
-          pageUrl: 'games/another-2d-platformer/',
-          playUrl: 'https://play.google.com/store/apps/details?id=com.DejaVuSoftworks.Another2DPlatformer',
-          itchUrl: 'https://zeroretro.itch.io/another-2d-platformer',
-          tags: {
-            en: ['PLATFORMER', '16 LEVELS', 'PIXEL ART'],
-            es: ['PLATAFORMAS', '16 NIVELES', 'PIXEL ART']
-          },
-          description: {
-            en: '2D pixel-art platformer across 16 handcrafted levels. Run, jump, avoid traps, and collect coins and stars.',
-            es: 'Plataformas 2D en pixel art con 16 niveles diseñados a mano. Corre, salta, esquiva trampas y recoge monedas y estrellas.'
-          },
-          mechanics: {
-            en: [
-              '16 self-contained levels with progressive obstacle layouts and enemy patterns.',
-              'Play with keyboard, gamepad or touch controls.',
-              'Coin collection and 3-star completion rating on every stage.'
-            ],
-            es: [
-              '16 niveles cerrados con diseño progresivo de obstáculos y patrones enemigos.',
-              'Juega con teclado, mando o controles táctiles.',
-              'Recolección de monedas y valoración de hasta 3 estrellas en cada fase.'
-            ]
-          },
-          specs: {
-            genre: { en: '2D Platformer', es: 'Plataformas 2D' },
-            visual: { en: '2D Pixel Art', es: 'Pixel Art 2D' },
-            scope: { en: '16 Handcrafted Levels', es: '16 niveles a mano' },
-            store: { en: 'Google Play · itch.io', es: 'Google Play · itch.io' }
-          }
-        },
-        {
-          id: 'shield',
-          title: 'Shield Defender',
-          icon: 'assets/shield-defender/sd_icon.png',
-          titleArt: 'assets/shield-defender/sd_title.png',
-          gallery: [
-            'assets/shield-defender/sd_title.png',
-            'assets/shield-defender/sd_1.png',
-            'assets/shield-defender/sd_2.png',
-            'assets/shield-defender/sd_3.png',
-            'assets/shield-defender/sd_4.png'
-          ],
-          pageUrl: 'games/shield-defender/',
-          playUrl: 'https://play.google.com/store/apps/details?id=com.DejaVuSoftworks.ShieldDefender',
-          itchUrl: 'https://zeroretro.itch.io/shield-defender',
-          tags: {
-            en: ['REFLEX ARCADE', 'SCORE ATTACK'],
-            es: ['ARCADE REFLEJOS', 'SCORE ATTACK']
-          },
-          description: {
-            en: 'Four-direction reflex arcade: block projectiles, time Just Guard parries, and survive double bursts and feints to beat your high score.',
-            es: 'Arcade de reflejos en cuatro direcciones: bloquea proyectiles, sincroniza tus Just Guard y supera las ráfagas dobles y fintas para batir tu récord.'
-          },
-          mechanics: {
-            en: [
-              'Four surrounding enemies firing projectiles toward the center.',
-              'Time your turns for Just Guard parries and combo multipliers.',
-              'Intercept golden projectiles for double score; watch for double bursts and feints.',
-              'Play with keyboard, gamepad, mouse or touch controls.'
-            ],
-            es: [
-              'Cuatro enemigos en el perímetro disparando proyectiles hacia el centro.',
-              'Sincroniza tus giros para conseguir Just Guard y multiplicadores de combo.',
-              'Intercepta proyectiles dorados para duplicar la puntuación y supera las ráfagas dobles y fintas.',
-              'Juega con teclado, mando, ratón o controles táctiles.'
-            ]
-          },
-          specs: {
-            genre: { en: 'Reflex Arcade', es: 'Arcade de reflejos' },
-            visual: { en: '2D Arcade', es: 'Arcade 2D' },
-            scope: { en: 'Endless Score Attack', es: 'Rondas infinitas / Récord' },
-            store: { en: 'Google Play · itch.io', es: 'Google Play · itch.io' }
-          }
+      var grid = document.getElementById('games-grid');
+
+      function imageAlt(game, idx) {
+        return idx === 0 || game.gallery[idx] === game.titleArt
+          ? DV.t('alt.artwork', { title: game.title })
+          : DV.t('alt.shot', { title: game.title, n: idx });
+      }
+
+      function previewMarkup(game) {
+        if (game.previewVideo) {
+          var type = /\.mp4($|\?)/i.test(game.previewVideo) ? 'video/mp4' : 'video/webm';
+          return '<video class="media-preview" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1">' +
+                   '<source src="' + esc(DV.asset(game.previewVideo)) + '" type="' + type + '" />' +
+                 '</video>' +
+                 '<span class="preview-badge" aria-hidden="true">▶ ' + esc(DV.t('card.preview')) + '</span>';
         }
-      ];
+        if (game.previewGif) {
+          return '<img class="media-preview" alt="" aria-hidden="true" data-src="' + esc(DV.asset(game.previewGif)) + '" />' +
+                 '<span class="preview-badge" aria-hidden="true">▶ ' + esc(DV.t('card.preview')) + '</span>';
+        }
+        return '';
+      }
 
-      /* -------------------------------------------------------------------
-       * 3. APPLICATION STATE
-       * ------------------------------------------------------------------- */
-      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      /* Progressive hover preview: only if a file is configured and it loads */
+      function bindPreview(card) {
+        var media = card.querySelector('.game-card__media');
+        var preview = media.querySelector('.media-preview');
+        if (!preview) return;
 
-      const state = {
-        lang: 'en',
-        activeModalGameId: null,
-        lastFocusedEl: null
-      };
+        function drop() {
+          media.classList.remove('is-previewing');
+          var badge = media.querySelector('.preview-badge');
+          if (badge) badge.remove();
+          preview.remove();
+          preview = null;
+        }
 
-      /* -------------------------------------------------------------------
-       * 4. RENDER 2-COLUMN GAMES SHOWCASE
-       * ------------------------------------------------------------------- */
-      const gamesGrid = document.getElementById('games-grid');
+        if (!canHoverPreview) {
+          drop();
+          return;
+        }
+
+        if (preview.tagName === 'VIDEO') {
+          var source = preview.querySelector('source');
+          source.addEventListener('error', drop);
+          preview.addEventListener('error', drop);
+          preview.addEventListener('playing', function () {
+            media.classList.add('is-previewing');
+          });
+          card.addEventListener('pointerenter', function () {
+            if (!preview) return;
+            var p = preview.play();
+            if (p && typeof p.catch === 'function') p.catch(function () {});
+          });
+          card.addEventListener('pointerleave', function () {
+            if (!preview) return;
+            media.classList.remove('is-previewing');
+            preview.pause();
+            try { preview.currentTime = 0; } catch (e) { /* not loaded yet */ }
+          });
+        } else {
+          preview.addEventListener('load', function () {
+            if (card.matches(':hover')) media.classList.add('is-previewing');
+          });
+          preview.addEventListener('error', drop);
+          card.addEventListener('pointerenter', function () {
+            if (!preview) return;
+            if (preview.getAttribute('src')) {
+              media.classList.add('is-previewing');
+            } else {
+              preview.src = preview.dataset.src;
+            }
+          });
+          card.addEventListener('pointerleave', function () {
+            if (!preview) return;
+            media.classList.remove('is-previewing');
+            // Reset the GIF so it restarts from the first frame next time
+            var gif = preview;
+            window.setTimeout(function () {
+              if (gif && !media.classList.contains('is-previewing')) gif.removeAttribute('src');
+            }, 260);
+          });
+        }
+      }
 
       function renderGameCards() {
-        gamesGrid.innerHTML = '';
-        const lang = state.lang;
+        var lang = DV.lang;
+        grid.innerHTML = '';
 
-        GAMES.forEach((game) => {
-          const card = document.createElement('article');
-          card.className = 'game-card group rounded-2xl bg-surface overflow-hidden flex flex-col cursor-pointer';
+        GAMES.forEach(function (game, i) {
+          var card = document.createElement('article');
+          card.className = 'game-card';
+          card.setAttribute('style', DV.themeStyle(game));
+          card.setAttribute('aria-labelledby', 'card-title-' + game.id);
+          card.dataset.gameId = game.id;
 
-          const tagsHtml = game.tags[lang]
-            .map((tag) => `<span>${tag}</span>`)
-            .join('<span class="text-white/20">·</span>');
+          card.innerHTML =
+            '<span class="panel-tab" aria-hidden="true">' + esc(game.number || String(i + 1).padStart(2, '0')) + '</span>' +
+            '<div class="game-card__media">' +
+              '<img src="' + esc(DV.asset(game.titleArt)) + '" alt="' + esc(DV.t('alt.artwork', { title: game.title })) + '" width="1024" height="500"' +
+                (i === 0 ? ' fetchpriority="high"' : ' loading="lazy"') + ' />' +
+              previewMarkup(game) +
+            '</div>' +
+            '<div class="game-card__body">' +
+              '<p class="meta-tags">' + game.tags[lang].map(esc).join(' · ') + '</p>' +
+              '<div class="title-row">' +
+                '<img class="game-icon pixel-art" src="' + esc(DV.asset(game.icon)) + '" alt="" width="48" height="48" loading="lazy" />' +
+                '<h2 id="card-title-' + game.id + '" class="game-card__title">' + esc(game.title) + '</h2>' +
+              '</div>' +
+              '<p class="game-card__desc">' + esc(game.description[lang]) + '</p>' +
+              '<div class="cta-row">' +
+                '<a class="btn btn--primary" href="' + esc(game.playUrl) + '" target="_blank" rel="noopener noreferrer">' +
+                  '<span>Google Play</span><span class="btn__icon" aria-hidden="true">↗</span>' +
+                '</a>' +
+                '<a class="btn btn--secondary btn--browser" href="' + esc(game.itchUrl) + '" target="_blank" rel="noopener noreferrer">' +
+                  '<span>' + esc(DV.t('card.openItch')) + '</span><span class="btn__icon" aria-hidden="true">↗</span>' +
+                '</a>' +
+              '</div>' +
+            '</div>' +
+            '<button type="button" class="peel" data-peel="' + esc(game.id) + '" aria-haspopup="dialog" aria-label="' +
+              esc(DV.t('card.detailsAria', { title: game.title })) + '">' +
+              '<span class="peel__under" aria-hidden="true"></span>' +
+              '<span class="peel__flap" aria-hidden="true"></span>' +
+              '<span class="peel__label" aria-hidden="true">' + esc(DV.t('card.details')) + '</span>' +
+            '</button>';
 
-          card.innerHTML = `
-            <!-- Visual Header: Real Game Artwork -->
-            <div class="relative aspect-[2/1] bg-[#08090D] overflow-hidden border-b border-white/[0.08]">
-              <img src="${game.titleArt}" alt="${game.title} artwork" loading="lazy" class="pixel-art artwork-zoom w-full h-full object-cover block" />
-            </div>
-
-            <!-- Card Body -->
-            <div class="p-6 sm:p-7 flex-1 flex flex-col justify-between gap-6">
-              <div class="space-y-3">
-                <div class="flex flex-wrap items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-slateMuted">
-                  ${tagsHtml}
-                </div>
-                <div class="flex items-center gap-3">
-                  <img src="${game.icon}" alt="" width="36" height="36" loading="lazy" class="pixel-art w-9 h-9 rounded-lg border border-white/[0.08] bg-surfaceElev shrink-0 object-cover" />
-                  <h2 class="font-display font-bold text-2xl text-ink tracking-tight">${game.title}</h2>
-                </div>
-                <p class="text-sm sm:text-base text-slateMuted leading-relaxed">${game.description[lang]}</p>
-              </div>
-
-              <!-- Footer Action Row -->
-              <div class="pt-4 border-t border-white/[0.08] flex flex-wrap items-center gap-2">
-                <a href="${game.playUrl}" target="_blank" rel="noopener noreferrer" class="play-ext-link inline-flex items-center justify-center gap-2 px-3 py-2.5 min-h-[44px] rounded-lg bg-accent hover:bg-accentHover text-obsidian font-display font-semibold text-sm transition-colors focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface">
-                  <span>Google Play</span>
-                  <span aria-hidden="true">↗</span>
-                </a>
-                <a href="${game.itchUrl}" target="_blank" rel="noopener noreferrer" class="play-ext-link inline-flex items-center justify-center gap-2 px-3 py-2.5 min-h-[44px] rounded-lg bg-accent hover:bg-accentHover text-obsidian font-display font-semibold text-sm transition-colors focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface">
-                  <span>${I18N[lang]['card.openItch']}</span>
-                  <span aria-hidden="true">↗</span>
-                </a>
-                <button type="button" class="details-btn inline-flex items-center min-h-[44px] gap-1.5 px-2 font-mono text-xs uppercase tracking-wider text-ink hover:text-accent transition-colors">
-                  <span>${I18N[lang]['card.details']}</span>
-                  <span aria-hidden="true">→</span>
-                </button>
-              </div>
-            </div>
-          `;
-
-          card.querySelectorAll('.play-ext-link').forEach((link) => {
-            link.addEventListener('click', (e) => e.stopPropagation());
-          });
-
-          const detailsBtn = card.querySelector('.details-btn');
-          detailsBtn.addEventListener('click', (e) => {
+          var peel = card.querySelector('.peel');
+          peel.addEventListener('click', function (e) {
             e.stopPropagation();
-            openGameModal(game.id, detailsBtn);
+            openGameModal(game.id, peel);
           });
 
-          card.addEventListener('click', () => openGameModal(game.id, detailsBtn));
+          // External links never open the quick view
+          card.querySelectorAll('a').forEach(function (a) {
+            a.addEventListener('click', function (e) { e.stopPropagation(); });
+          });
 
-          gamesGrid.appendChild(card);
+          // Clicking anywhere else on the panel also opens the quick view
+          card.addEventListener('click', function () {
+            if (window.getSelection && String(window.getSelection()).length) return;
+            openGameModal(game.id, peel);
+          });
+
+          bindPreview(card);
+          grid.appendChild(card);
         });
       }
 
       /* -------------------------------------------------------------------
-       * 5. GAME DETAIL MODAL
+       * 3. QUICK VIEW DIALOG
        * ------------------------------------------------------------------- */
-      const gameModal = document.getElementById('game-modal');
-      const modalMainImg = document.getElementById('modal-main-img');
-      const modalThumbs = document.getElementById('modal-thumbs');
-      const modalCloseBtn = document.getElementById('modal-close-btn');
-      const modalDismissBtn = document.getElementById('modal-dismiss-btn');
+      var modal = document.getElementById('game-modal');
+      var mainImg = document.getElementById('modal-main-img');
+      var thumbs = document.getElementById('modal-thumbs');
+      var current = { id: null, index: 0 };
 
-      function setModalImage(src, alt) {
-        modalMainImg.src = src;
-        modalMainImg.alt = alt;
-        modalThumbs.querySelectorAll('button').forEach((btn) => {
-          const active = btn.dataset.src === src;
-          btn.classList.toggle('border-accent', active);
-          btn.classList.toggle('opacity-100', active);
-          btn.classList.toggle('border-white/10', !active);
-          btn.classList.toggle('opacity-60', !active);
+      function setModalImage(game, idx) {
+        current.index = idx;
+        mainImg.src = DV.asset(game.gallery[idx]);
+        mainImg.alt = imageAlt(game, idx);
+        thumbs.querySelectorAll('.thumb').forEach(function (btn, i) {
+          btn.setAttribute('aria-pressed', String(i === idx));
         });
       }
 
-      function populateGameModal(gameId) {
-        const game = GAMES.find((g) => g.id === gameId);
+      function populateGameModal(gameId, keepIndex) {
+        var game = DV.getGame(gameId);
         if (!game) return;
-        const lang = state.lang;
+        var lang = DV.lang;
 
-        document.getElementById('modal-icon').src = game.icon;
-        document.getElementById('modal-icon').alt = `${game.title} icon`;
+        modal.setAttribute('style', DV.themeStyle(game));
+        var icon = document.getElementById('modal-icon');
+        icon.src = DV.asset(game.icon);
+        icon.alt = DV.t('alt.icon', { title: game.title });
         document.getElementById('modal-tags').textContent = game.tags[lang].join(' · ');
         document.getElementById('modal-title').textContent = game.title;
         document.getElementById('modal-description').textContent = game.description[lang];
 
-        modalThumbs.innerHTML = game.gallery
-          .map((src, idx) => `
-            <button type="button" data-src="${src}" class="shrink-0 w-16 h-10 rounded-md overflow-hidden border border-white/10 opacity-60 hover:opacity-100 transition-opacity bg-[#08090D] focus:outline-none focus-visible:ring-2 focus-visible:ring-accent" aria-label="${game.title} image ${idx + 1}">
-              <img src="${src}" alt="" class="pixel-art w-full h-full object-cover block" loading="lazy" />
-            </button>
-          `)
-          .join('');
-
-        modalThumbs.querySelectorAll('button').forEach((btn, idx) => {
-          btn.addEventListener('click', () => {
-            setModalImage(btn.dataset.src, `${game.title} preview ${idx + 1}`);
-          });
+        var total = game.gallery.length;
+        thumbs.innerHTML = game.gallery.map(function (src, idx) {
+          return '<button type="button" class="thumb" aria-pressed="false" aria-label="' +
+            esc(game.title + ' — ' + DV.t('modal.image', { n: idx + 1, total: total })) + '">' +
+            '<img src="' + esc(DV.asset(src)) + '" alt="" loading="lazy" />' +
+          '</button>';
+        }).join('');
+        thumbs.querySelectorAll('.thumb').forEach(function (btn, idx) {
+          btn.addEventListener('click', function () { setModalImage(game, idx); });
         });
+        setModalImage(game, keepIndex ? Math.min(current.index, total - 1) : 0);
 
-        setModalImage(game.gallery[0], `${game.title} artwork`);
-
-        const list = document.getElementById('modal-mechanics-list');
-        list.innerHTML = game.mechanics[lang]
-          .map((item) => `
-            <li class="flex items-start gap-2.5">
-              <span class="w-1.5 h-1.5 rounded-full bg-accent mt-2 shrink-0"></span>
-              <span>${item}</span>
-            </li>
-          `)
+        document.getElementById('modal-mechanics-list').innerHTML = game.mechanics[lang]
+          .map(function (item) { return '<li>' + esc(item) + '</li>'; })
           .join('');
 
         document.getElementById('modal-spec-genre').textContent = game.specs.genre[lang];
         document.getElementById('modal-spec-visual').textContent = game.specs.visual[lang];
         document.getElementById('modal-spec-scope').textContent = game.specs.scope[lang];
         document.getElementById('modal-spec-store').textContent = game.specs.store[lang];
-        document.getElementById('modal-play-link').href = game.playUrl;
         document.getElementById('modal-itch-link').href = game.itchUrl;
+        document.getElementById('modal-play-link').href = game.playUrl;
         document.getElementById('modal-page-link').href = game.pageUrl;
       }
 
-      function openGameModal(gameId, triggerEl) {
-        state.activeModalGameId = gameId;
-        state.lastFocusedEl = triggerEl || document.activeElement;
-        populateGameModal(gameId);
-
-        gameModal.classList.add('is-open');
-        gameModal.inert = false;
-        gameModal.setAttribute('aria-hidden', 'false');
-        document.body.style.overflow = 'hidden';
-        modalCloseBtn.focus();
+      function openGameModal(gameId, trigger) {
+        current.id = gameId;
+        populateGameModal(gameId, false);
+        modal.querySelector('.comic-dialog__body').scrollTop = 0;
+        DV.openDialog(modal, trigger);
+        document.getElementById('modal-close-btn').focus();
       }
 
-      function closeGameModal() {
-        state.activeModalGameId = null;
-        gameModal.classList.remove('is-open');
-        gameModal.inert = true;
-        gameModal.setAttribute('aria-hidden', 'true');
-        document.body.style.overflow = '';
-        if (state.lastFocusedEl && typeof state.lastFocusedEl.focus === 'function') {
-          state.lastFocusedEl.focus();
-        }
-      }
-
-      modalCloseBtn.addEventListener('click', closeGameModal);
-      modalDismissBtn.addEventListener('click', closeGameModal);
-      gameModal.addEventListener('click', (e) => {
-        if (e.target === gameModal) closeGameModal();
-      });
-
-      document.addEventListener('keydown', (e) => {
-        if (!gameModal.classList.contains('is-open')) return;
-        if (e.key === 'Escape') {
-          closeGameModal();
-        } else if (e.key === 'Tab') {
-          const focusables = [...gameModal.querySelectorAll('button:not([disabled]), a[href]')];
-          const first = focusables[0];
-          const last = focusables[focusables.length - 1];
-          if (e.shiftKey && document.activeElement === first) {
-            e.preventDefault();
-            last.focus();
-          } else if (!e.shiftKey && document.activeElement === last) {
-            e.preventDefault();
-            first.focus();
-          }
-        }
-      });
+      DV.setupDialog(modal);
+      modal._dvOnClose = function () { current.id = null; };
+      // If the panels were re-rendered (language change), return focus to the new peel
+      modal._dvFallbackFocus = function () {
+        return modal._dvLastId ? grid.querySelector('[data-peel="' + modal._dvLastId + '"]') : null;
+      };
+      modal.addEventListener('close', function () { modal._dvLastId = null; }, { once: false });
 
       /* -------------------------------------------------------------------
-       * 6. LANGUAGE SWITCHER (EN / ES) & MOBILE DRAWER
+       * 4. LANGUAGE CHANGES
        * ------------------------------------------------------------------- */
-      const langEnBtn = document.getElementById('lang-en');
-      const langEsBtn = document.getElementById('lang-es');
-
-      function applyLanguage(lang) {
-        state.lang = lang;
-        document.documentElement.lang = lang;
-        if (I18N[lang]['doc.title']) document.title = I18N[lang]['doc.title'];
-
-        const isEn = lang === 'en';
-        langEnBtn.setAttribute('aria-pressed', String(isEn));
-        langEsBtn.setAttribute('aria-pressed', String(!isEn));
-        langEnBtn.className = `px-2.5 py-1 rounded-md font-medium transition-colors ${isEn ? 'bg-white/[0.12] text-ink' : 'text-slateMuted hover:text-ink'}`;
-        langEsBtn.className = `px-2.5 py-1 rounded-md font-medium transition-colors ${!isEn ? 'bg-white/[0.12] text-ink' : 'text-slateMuted hover:text-ink'}`;
-
-        document.querySelectorAll('[data-i18n]').forEach((el) => {
-          const key = el.getAttribute('data-i18n');
-          if (I18N[lang][key] !== undefined) {
-            el.textContent = I18N[lang][key];
-          }
-        });
-
+      DV.onLangChange(function () {
         renderGameCards();
-
-        if (state.activeModalGameId) {
-          populateGameModal(state.activeModalGameId);
+        if (current.id && modal.open) {
+          modal._dvLastId = current.id;
+          populateGameModal(current.id, true);
         }
-      }
-
-      langEnBtn.addEventListener('click', () => applyLanguage('en'));
-      langEsBtn.addEventListener('click', () => applyLanguage('es'));
-
-      // Mobile Menu Drawer
-      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
-      const mobileDrawer = document.getElementById('mobile-drawer');
-      const menuIconOpen = document.getElementById('menu-icon-open');
-      const menuIconClose = document.getElementById('menu-icon-close');
-
-      function toggleMobileMenu(forceClose) {
-        const shouldOpen = forceClose ? false : mobileDrawer.classList.contains('hidden');
-        mobileDrawer.classList.toggle('hidden', !shouldOpen);
-        menuIconOpen.classList.toggle('hidden', shouldOpen);
-        menuIconClose.classList.toggle('hidden', !shouldOpen);
-        mobileMenuBtn.setAttribute('aria-expanded', String(shouldOpen));
-      }
-
-      mobileMenuBtn.addEventListener('click', () => toggleMobileMenu(false));
-      document.querySelectorAll('.mobile-nav-link').forEach((link) => {
-        link.addEventListener('click', () => toggleMobileMenu(true));
-      });
-
-      /* -------------------------------------------------------------------
-       * 7. SCROLL REVEAL
-       * ------------------------------------------------------------------- */
-      function initScrollReveal() {
-        const els = document.querySelectorAll('.reveal');
-        if (prefersReducedMotion || !('IntersectionObserver' in window)) {
-          els.forEach((el) => el.classList.add('is-visible'));
-          return;
-        }
-        const observer = new IntersectionObserver(
-          (entries) => {
-            entries.forEach((entry) => {
-              if (entry.isIntersecting) {
-                entry.target.classList.add('is-visible');
-                observer.unobserve(entry.target);
-              }
-            });
-          },
-          { threshold: 0.1 }
-        );
-        els.forEach((el) => observer.observe(el));
-      }
-
-      window.addEventListener('DOMContentLoaded', () => {
-        renderGameCards();
-        initScrollReveal();
       });
     })();
   </script>
