@@ -1120,8 +1120,12 @@ button {
 }
 
 /* Lightbox */
-.comic-dialog--lightbox {
-  width: min(1120px, calc(100vw - 32px));
+.comic-dialog.comic-dialog--lightbox {
+  /* Size the frame to the screenshot, including portrait games. */
+  width: fit-content;
+  max-width: calc(100% - 24px);
+  max-height: calc(100vh - 24px);
+  max-height: calc(100dvh - 24px);
 }
 .comic-dialog__top--slim {
   padding: 10px 12px 10px 16px;
@@ -1141,9 +1145,10 @@ button {
   background-color: var(--ink);
 }
 .lightbox__img {
+  min-width: 0;
   max-width: 100%;
-  max-height: calc(90vh - 110px);
-  max-height: calc(90dvh - 110px);
+  max-height: calc(100vh - 132px);
+  max-height: calc(100dvh - 132px);
   object-fit: contain;
   border: 2px solid var(--paper);
 }
@@ -1333,14 +1338,24 @@ button {
   grid-template-columns: minmax(0, 1fr);
   gap: 20px;
 }
-@media (min-width: 600px) {
+@media (min-width: 600px) and (max-width: 1023.98px) {
   .gallery--landscape {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .gallery--landscape .gallery-item:first-child:nth-last-child(odd) {
+    grid-column: 1 / -1;
   }
 }
 @media (min-width: 1024px) {
   .gallery--landscape {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+  .gallery--landscape .gallery-item {
+    grid-column: span 4;
+  }
+  /* Seven screenshots form two complete rows of three and four. */
+  .gallery--landscape:has(> :first-child:nth-last-child(7)) > :nth-child(n+4) {
+    grid-column: span 3;
   }
 }
 .gallery--portrait {
@@ -1376,11 +1391,7 @@ button {
 }
 .gallery-item img {
   width: 100%;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
-}
-.gallery--portrait .gallery-item img {
-  aspect-ratio: 9 / 16;
+  height: auto;
 }
 .gallery-item__cap {
   position: absolute;
@@ -1591,8 +1602,16 @@ button {
   .comic-dialog--details .btn:is(.btn--primary, .btn--browser) {
     font-size: 0.875rem;
   }
+  .comic-dialog.comic-dialog--lightbox {
+    max-width: 100%;
+    box-shadow: none;
+  }
   .lightbox__view {
-    padding: 12px 8px 64px;
+    padding: 4px 0 64px;
+  }
+  .lightbox__img {
+    max-height: calc(100vh - 168px);
+    max-height: calc(100dvh - 168px);
   }
   .lightbox__nav {
     top: auto;
